@@ -87,4 +87,12 @@ jobs:
       - name: Scan locked Python dependencies
         run: |
           uv export --locked --no-dev --no-emit-project --quiet -o /tmp/aerosentinel-requirements.txt
-          uvx --from pip-audit==2.10.0 pip-audit --no-deps --disable-pip -r /tmp/aerosentinel-requirements.txt
+          exceptions=()
+          # Upstream has not released a Pillow fix. See docs/runbooks/0013-dependency-audit.md.
+          if [[ "$(date -u +%F)" < "2027-01-30" ]] &&
+             grep -Eq '^pillow==13\.0\.0[[:space:]]' /tmp/aerosentinel-requirements.txt; then
+            echo "::warning title=Temporary dependency exception::Pillow 13.0.0 CVE-2026-137940 remains open. Exception expires 2027-01-30 UTC."
+            exceptions+=(--ignore-vuln CVE-2026-137940)
+          fi
+          uvx --from pip-audit==2.10.0 pip-audit --no-deps --disable-pip \
+            -r /tmp/aerosentinel-requirements.txt "${exceptions[@]}"

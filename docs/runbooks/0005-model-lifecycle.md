@@ -20,6 +20,19 @@ source scripts/lifecycle-env.sh
 
 The setup provisions `aerosentinel_mlflow` and `aerosentinel_dagster` with separate local credentials. The environment script exports their URIs from ignored credential files. The PostgreSQL host port defaults to 15432. The registry model, experiment and S3 artifact bucket default to `aerosentinel-pm25`, `pm25-development` and `aerosentinel-models`. Override them with `AEROSENTINEL_MLFLOW_MODEL`, `AEROSENTINEL_MLFLOW_EXPERIMENT` and `AEROSENTINEL_MLFLOW_ARTIFACT_BUCKET`.
 
+## Upgrade existing metadata databases
+
+When moving an existing installation from MLflow 3.8 or Dagster 1.12, stop workflows and services that use the databases and back up both databases. Keep PostgreSQL running and apply migrations with the new locked dependencies before restarting the application.
+
+```sh
+uv sync --locked
+source scripts/lifecycle-env.sh
+uv run --locked mlflow db upgrade "$AEROSENTINEL_MLFLOW_TRACKING_URI"
+uv run --locked dagster instance migrate
+```
+
+Check the champion with `uv run --locked aerosentinel lifecycle load champion` when a champion exists. Keep the backups until the registry and Dagster run history have been verified. [MLflow upgrade guidance](https://www.mlflow.org/docs/latest/self-hosting/migration/)
+
 ## Run and inspect the lifecycle
 
 Create `.aerosentinel/layer4-config.json` from this format. Substitute the checksum returned by your Gold build and choose cutoffs inside that snapshot.

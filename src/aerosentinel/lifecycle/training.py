@@ -1,6 +1,7 @@
 import json
 import math
 from datetime import datetime
+from importlib.metadata import version
 from pathlib import Path
 
 import joblib
@@ -68,7 +69,7 @@ def package_candidate(store: ObjectStore, config: TrainingConfig, output: Path, 
                 f"{name}=={plan['dependencies'][name]}"
                 for name in ("numpy", "polars", "scikit-learn", "xgboost")
             ),
-            "mlflow==3.8.1",
+            f"mlflow=={version('mlflow')}",
             "joblib==1.6.0",
             "pandas==2.3.3",
         ],
