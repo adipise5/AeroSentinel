@@ -14,6 +14,7 @@ from aerosentinel.api.delhi import view
 from aerosentinel.api.settings import APISettings
 from aerosentinel.config import Settings
 from aerosentinel.delhi.data import SCHEMA, STATIONS, write_json
+from aerosentinel.delhi.scoring import issue
 
 STATION = STATIONS[0].location
 BASE = "http://127.0.0.1"
@@ -125,11 +126,14 @@ def test_live_dashboard_uses_received_observations_and_keeps_archive_separate(tm
         },
     )
     now = origin + timedelta(minutes=2)
+    assert issue(tmp_path, lambda: now) == 1
     live = view(tmp_path, STATION, "auto", now)
     assert live.mode == "live"
     assert live.readings[0].pm25 == 90
     assert live.series[-1].target_at == origin + timedelta(hours=1)
     assert live.series[-1].forecast == 40
     assert live.series[-1].actual is None
+    assert live.live_accuracy.models[0].issued == 1
+    assert live.live_accuracy.models[0].scored == 0
     assert live.stations[1].forecast is None
     assert view(tmp_path, STATION, "archive", now).readings == []

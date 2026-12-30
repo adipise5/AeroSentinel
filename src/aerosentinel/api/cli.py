@@ -63,7 +63,7 @@ def main() -> int:
         data = Services(settings, api)
         serve_metrics(collector=MonitorMetrics(data))
         uvicorn.run(
-            create_app(api, settings, services=data),
+            create_app(api, settings, services=data, schedule_delhi=True),
             host="0.0.0.0" if api.container_network else "127.0.0.1",
             port=api.port,
             proxy_headers=False,

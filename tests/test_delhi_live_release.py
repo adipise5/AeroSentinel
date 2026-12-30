@@ -15,6 +15,7 @@ from aerosentinel.api.delhi import view
 from aerosentinel.delhi.baseline import MODEL
 from aerosentinel.delhi.data import STATIONS, DelhiError, write_json
 from aerosentinel.delhi.release import BOOSTED_MODEL, Release, activate, current, record
+from aerosentinel.delhi.scoring import issue
 from aerosentinel.delhi.serving import live_forecasts
 from aerosentinel.delhi.training import BOOSTER, FEATURES
 
@@ -98,6 +99,7 @@ def test_activate_booster_and_serve_station_specific_fallback(tmp_path, candidat
         "missing_model_inputs",
     )
     assert STATIONS[2].location not in batch.stations
+    assert issue(tmp_path, lambda: ORIGIN) == 2
     dashboard = view(tmp_path, STATIONS[0].location, "live", ORIGIN)
     assert dashboard.stations[0].forecast.model == BOOSTED_MODEL
     assert dashboard.stations[0].forecast.pm25 == 110

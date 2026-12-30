@@ -9,6 +9,7 @@
 
 - Trained local autoregressive ridge, PySpark ML ridge, and histogram gradient boosting. The selected booster scored 32.95 MAE on 4,207 December holdout pairs and is available in the dashboard comparison. See the [experiment report](docs/experiments/delhi-model-comparison.md).
 - Activated the verified gradient booster in the local Delhi release ledger. Live forecasts show which model produced each estimate and use persistence when the trained path is unavailable.
+- Added scheduled issuance, delayed same-station label matching, and seven-day live MAE and RMSE grouped by model version. The local scheduler recorded ten real forecasts in its first batch. Scores await qualifying labels.
 
 ## Layer 0 · Foundation
 

@@ -10,7 +10,7 @@ AeroSentinel collects OpenAQ measurements from ten Delhi monitoring stations, ev
 
 ![AeroSentinel Control Center showing Anand Vihar's December holdout forecasts, observed PM2.5, and the five-model benchmark](docs/screenshots/delhi-model-comparison.png)
 
-*Actual Control Center screenshot. The chart compares archived observations, persistence, and gradient boosting at Anand Vihar. The table reports the December holdout. Live forecast accuracy is still unmeasured.*
+*Actual Control Center screenshot. The chart compares archived observations, persistence, and gradient boosting at Anand Vihar. The table reports the December holdout. The live accuracy panel uses separately recorded forecasts and publishes errors after enough matches.*
 
 ## Measured results
 
@@ -44,7 +44,9 @@ flowchart LR
     C --> S["SQLite measurement journal"]
     S --> F["Point-in-time one-hour forecast"]
     G --> F
-    F --> A["FastAPI read-only dashboard endpoint"]
+    F --> R["Issued forecasts and delayed actuals"]
+    S --> R
+    R --> A["FastAPI read-only dashboard endpoint"]
     B --> A
     A --> W["Next.js Control Center"]
 ```
@@ -52,6 +54,7 @@ flowchart LR
 - **Data lineage.** The archive records source checksums and station identifiers. Live polling rechecks a recent window, deduplicates readings, and stores measurement time separately from first receipt time.
 - **Forecasting.** Polars builds station-hour inputs and point-in-time lags. Scikit-learn trains ridge and gradient boosting. PySpark runs locally as an optional ridge comparator. The API does not need Spark to serve forecasts.
 - **Release control.** November validation MAE selected the model. Activation checks overall improvement, station-level regression, artifact integrity, and inference before recording approval. The December test stays separate. The dashboard shows the serving model and any fallback reason.
+- **Live scoring.** The API scheduler saves forecasts at each UTC hour and matches them with delayed OpenAQ observations. The dashboard reports seven-day MAE and RMSE after 30 matches per model and artifact.
 - **Operator views.** Data Operations shows collection status and raw readings. Model Health separates live forecasts from archive evaluation. Model Comparison overlays the selected model, persistence, and observed values on matched test targets.
 
 [Architecture and boundaries](ARCHITECTURE.md) · [Delhi operating runbook](docs/runbooks/0014-delhi-openaq.md)
@@ -85,7 +88,7 @@ Follow the [local Control Center setup](docs/runbooks/0014-delhi-openaq.md#open-
 
 ## Project scope
 
-AeroSentinel is a single-machine prototype. The December archive demonstrates forecast accuracy under a reporting-delay assumption. The OpenAQ collector and local model activation cover live ingestion and serving. Live forecast accuracy, broader seasonal performance, and multi-host operation remain unmeasured. The Delhi release ledger is local. The MLflow release workflow and incident monitoring are outside the Delhi deployment.
+AeroSentinel is a single-machine prototype. The December archive demonstrates forecast accuracy under a reporting-delay assumption. The OpenAQ collector and local model activation cover live ingestion and serving. The live scorer reports results once the matched sample reaches its threshold. Broader seasonal performance and multi-host operation remain unmeasured. The Delhi release ledger is local. The MLflow release workflow and incident monitoring are outside the Delhi deployment.
 
 | Start here | What you’ll find |
 | --- | --- |

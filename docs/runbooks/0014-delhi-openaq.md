@@ -82,3 +82,11 @@ uv run --locked aerosentinel delhi use-persistence --operator OPERATOR_NAME
 ```
 
 The next dashboard request reads the updated release without an API restart.
+
+## Score issued live forecasts
+
+Keep the API running with `aerosentinel-api serve` and the OpenAQ collector pointed at the same workspace. The API schedules an hourly forecast without an open browser. It records predictions in `delhi/forecast-scoring.sqlite` during the first five minutes of each UTC hour. Forecasts use only measurements and receipts known by the hour boundary. The ledger records the actual issuance time, feature hour, target hour, model, and artifact digest. A restart or repeat write cannot replace an issued station-hour forecast. If the API misses the issue window, that hour stays unissued. The CLI `delhi predict` is a preview and does not record a forecast.
+
+A target is eligible to score three hours after it ends. The scorer matches by station and exact UTC target-hour end using live OpenAQ observations only. Each observed hour requires at least three of its four quarter-hour intervals. A qualifying label that arrives late can still score while the target is inside the seven-day scoring window. The first qualifying actual matched after maturity is frozen in the ledger. An hour without a qualified label stays unmatched. Archive forecasts and observations stay outside this ledger.
+
+In **Model Health → Live collection**, the chart shows saved forecasts and observed hours. The **Live forecast accuracy** table shows issued and matched counts for the last seven days, grouped by model and artifact. MAE and RMSE appear once a row has at least 30 matches. The persistence fallback gets its own row.

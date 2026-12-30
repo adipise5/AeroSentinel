@@ -3,6 +3,7 @@ import { get } from "@/lib/api";
 type Reading = { measured_at: string; pm25: number };
 type Forecast = {
   origin: string;
+  issued_at: string | null;
   target_at: string;
   feature_hour_end: string;
   pm25: number;
@@ -15,6 +16,13 @@ type Score = { scored: number; usable_labels: number; mae: number | null; rmse: 
 export type DelhiStation = { location: number; name: string; latest: Reading | null; forecast: Forecast | null };
 export type DelhiMode = "live" | "archive";
 export type DelhiSeriesPoint = { target_at: string; actual: number | null; forecast: number | null; reference?: number };
+export type LiveAccuracy = {
+  window_days: number;
+  minimum_pairs: number;
+  label_delay_hours: number;
+  models: { model: string; artifact_sha256: string | null; issued: number; scored: number; mae: number | null; rmse: number | null }[];
+};
+
 export type DelhiDashboard = {
   mode: DelhiMode;
   model: string;
@@ -23,6 +31,7 @@ export type DelhiDashboard = {
   series: DelhiSeriesPoint[];
   readings: Reading[];
   archive_observations: number | null;
+  live_accuracy: LiveAccuracy | null;
   collection: { end_utc_exclusive: string; failed_stations: number } | null;
   benchmark: {
     model: string;

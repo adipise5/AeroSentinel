@@ -1,6 +1,7 @@
 import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from sqlite3 import Error as SQLiteError
 from typing import Literal
 
 import polars as pl
@@ -9,6 +10,7 @@ from pydantic import BaseModel
 
 from aerosentinel.api.delhi_experiment import TrainingView, comparison
 from aerosentinel.api.errors import APIError
+from aerosentinel.delhi import scoring
 from aerosentinel.delhi.baseline import (
     MODEL,
     archive_predictions,
@@ -17,7 +19,8 @@ from aerosentinel.delhi.baseline import (
     read_archive,
 )
 from aerosentinel.delhi.data import SCHEMA, STATIONS, DelhiError
-from aerosentinel.delhi.serving import Fallback, live_forecasts
+from aerosentinel.delhi.release import current
+from aerosentinel.delhi.serving import Fallback
 
 WINDOW = timedelta(hours=24)
 
@@ -29,6 +32,7 @@ class Reading(BaseModel):
 
 class DelhiForecast(BaseModel):
     origin: datetime
+    issued_at: datetime | None = None
     target_at: datetime
     feature_hour_end: datetime
     pm25: float
@@ -77,6 +81,22 @@ class PollStatus(BaseModel):
     failed_stations: int
 
 
+class LiveModelScore(BaseModel):
+    model: str
+    artifact_sha256: str | None
+    issued: int
+    scored: int
+    mae: float | None
+    rmse: float | None
+
+
+class LiveAccuracy(BaseModel):
+    window_days: int = scoring.WINDOW.days
+    minimum_pairs: int = scoring.MIN_PAIRS
+    label_delay_hours: int = int(scoring.LABEL_DELAY.total_seconds() / 3600)
+    models: list[LiveModelScore]
+
+
 class DelhiDashboard(BaseModel):
     mode: Literal["live", "archive"]
     model: str = MODEL
@@ -87,6 +107,7 @@ class DelhiDashboard(BaseModel):
     benchmark: Benchmark | None = None
     collection: PollStatus | None = None
     archive_observations: int | None = None
+    live_accuracy: LiveAccuracy | None = None
 
 
 def archive_view(directory: Path) -> tuple[pl.DataFrame, list[dict], Benchmark | None, int | None]:
@@ -118,9 +139,13 @@ def view(
     live = (
         live_inputs(directory, now, WINDOW) if source != "archive" else pl.DataFrame(schema=SCHEMA)
     )
-    use_live = source == "live" or (source == "auto" and (poll is not None or not live.is_empty()))
+    use_live = source == "live" or (
+        source == "auto"
+        and (poll is not None or not live.is_empty() or (directory / scoring.LEDGER).is_file())
+    )
     benchmark = archive_count = None
     active = MODEL
+    live_accuracy = None
     if use_live:
         frame = live
         points = [
@@ -130,19 +155,41 @@ def view(
             .filter(pl.col("hour_end") <= origin)
             .iter_rows()
         ]
-        active, issued = live_forecasts(directory, origin)
+        try:
+            active = current(directory).model
+        except (SQLiteError, OSError, ValueError):
+            active = MODEL
+        records = scoring.recent(directory, now)
+        live_accuracy = LiveAccuracy(models=scoring.metrics(records))
+        target = origin + timedelta(hours=1)
         forecasts = {
-            station_id: DelhiForecast(
-                origin=origin,
-                target_at=origin + timedelta(hours=1),
-                feature_hour_end=row.feature_hour_end,
-                pm25=row.pm25,
-                model=row.model,
-                artifact_sha256=row.artifact_sha256,
-                fallback_reason=row.fallback_reason,
+            row["station"]: DelhiForecast(
+                origin=scoring.as_utc(row["origin"]),
+                issued_at=scoring.as_utc(row["issued_at"]),
+                target_at=target,
+                feature_hour_end=scoring.as_utc(row["feature_hour_end"]),
+                pm25=row["pm25"],
+                model=row["model"],
+                artifact_sha256=row["artifact_sha256"],
+                fallback_reason=row["fallback_reason"],
             )
-            for station_id, row in issued.items()
+            for row in records
+            if row["target_at"] == scoring.epoch(target)
         }
+        observed = {(row["station"], row["target_hour_end"]): row for row in points}
+        for row in records:
+            target_at = scoring.as_utc(row["target_at"])
+            if target_at < now - WINDOW:
+                continue
+            key = (row["station"], target_at)
+            prior = observed.get(key, {})
+            observed[key] = {
+                "station": row["station"],
+                "target_hour_end": target_at,
+                "prediction": row["pm25"],
+                "actual": row["actual"] if row["actual"] is not None else prior.get("actual"),
+            }
+        points = list(observed.values())
     else:
         frame, points, benchmark, archive_count = archive_view(directory)
         forecasts = {}
@@ -166,11 +213,6 @@ def view(
         for row in points
         if row["station"] == station
     ]
-    if use_live and station in forecasts:
-        forecast = forecasts[station]
-        series.append(
-            SeriesPoint(target_at=forecast.target_at, actual=None, forecast=forecast.pm25)
-        )
     readings = frame.filter(pl.col("station") == station).sort("measured_at", descending=True)
     return DelhiDashboard(
         mode="live" if use_live else "archive",
@@ -190,6 +232,7 @@ def view(
         benchmark=benchmark,
         collection=poll if use_live else None,
         archive_observations=archive_count,
+        live_accuracy=live_accuracy,
     )
 
 

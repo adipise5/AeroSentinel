@@ -5,7 +5,7 @@ import { BlockError, Empty, Heading, Metric, Panel, Table } from "@/components/c
 import { Button, buttonVariants } from "@/components/ui/button";
 import { get } from "@/lib/api";
 import { LiveRefresh } from "@/components/nav";
-import { getDelhi, getDelhiTraining, type DelhiDashboard } from "@/lib/delhi";
+import { getDelhi, getDelhiTraining, type DelhiDashboard, type LiveAccuracy } from "@/lib/delhi";
 import { number, stamp } from "@/lib/format";
 
 const archiveHelp = "Run the Delhi archive backfill to load historical readings.";
@@ -75,7 +75,7 @@ function ForecastPanel({ data }: { data: DelhiDashboard }) {
         <ForecastLegend />
         <Chart kind="forecast" points={data.series} />
         <figcaption>{live
-          ? "Observed hourly averages and the latest forecast using readings received by issue time."
+          ? "Observed hourly averages and saved live forecasts. An observation can appear before its score is finalized."
           : "Historical forecast pairs with a simulated 120-minute reporting delay."}</figcaption>
       </figure>
       {forecast && <dl className="kv mx-4 mb-4">
@@ -84,11 +84,11 @@ function ForecastPanel({ data }: { data: DelhiDashboard }) {
           <dt>Forecast model</dt><dd>{liveModelNames[forecast.model] ?? forecast.model}{forecast.fallback_reason && " (fallback)"}</dd>
           {forecast.fallback_reason && <><dt>Fallback reason</dt><dd>{fallbackReasons[forecast.fallback_reason]}</dd></>}
         </>}
-        <dt>Issue time</dt><dd>{stamp(forecast.origin)}</dd>
+        <dt>Issued at</dt><dd>{stamp(forecast.issued_at ?? forecast.origin)}</dd>
         <dt>Target hour ends</dt><dd>{stamp(forecast.target_at)}</dd>
         <dt>Input hour ends</dt><dd>{stamp(forecast.feature_hour_end)}</dd>
       </dl>}
-      {live && !forecast && <Empty title="No eligible forecast for this station" detail="A forecast requires a recent hour with readings available by the issue time." />}
+      {live && !forecast && <Empty title="No forecast issued this hour" detail="The scheduler issues in the first five minutes of each UTC hour when eligible readings are available." />}
       <details className="card-body pt-0 text-sm">
         <summary>View plotted values</summary>
         <Table columns={["Target UTC", "Forecast (µg/m³)", "Observed (µg/m³)"]}>
@@ -153,18 +153,35 @@ export async function DelhiData({ station, source }: Selection) {
   </div>;
 }
 
+function LiveAccuracyPanel({ data }: { data: LiveAccuracy }) {
+  return <Panel title="Live forecast accuracy" subtitle={`Last ${data.window_days} days · µg/m³ · grouped by model and artifact`}>
+    <p className="card-body pt-0 pb-2 text-sm text-muted">
+      MAE and RMSE appear after {data.minimum_pairs} matched forecasts for a model. Labels become eligible {data.label_delay_hours} hours after the target hour ends.
+    </p>
+    {data.models.length ? <Table columns={["Model", "Issued", "Matched", "MAE (µg/m³)", "RMSE (µg/m³)"]}>
+      {data.models.map((row) => <tr key={`${row.model}:${row.artifact_sha256 ?? ""}`}>
+        <td>{liveModelNames[row.model] ?? row.model}{row.artifact_sha256 && ` · ${row.artifact_sha256.slice(0, 8)}`}</td>
+        <td>{number(row.issued)}</td><td>{number(row.scored)}</td>
+        <td>{row.scored < data.minimum_pairs ? "Collecting pairs" : number(row.mae, 2)}</td>
+        <td>{row.scored < data.minimum_pairs ? "Collecting pairs" : number(row.rmse, 2)}</td>
+      </tr>)}
+    </Table> : <Empty title="No saved live forecasts yet" detail="The accuracy table fills as the scheduler issues forecasts and observations arrive." />}
+  </Panel>;
+}
+
 export async function DelhiModelHealth({ station, source }: Selection) {
   const result = await getDelhi(station, source);
   const data = result.data;
   const benchmark = data?.benchmark;
   return <div className="stack">
     {data?.mode === "live" && <LiveRefresh />}
-    <Heading title="Model Health" subtitle="Delhi persistence forecasts and observed PM2.5."
+    <Heading title="Model Health" subtitle="Issued Delhi forecasts, observed PM2.5, and live accuracy."
       control={data && <Controls data={data} path="/model-health" />} />
     {data ? <>
       <div>
         <Link href={`/model-health?view=comparison&station=${data.station}`} className={buttonVariants({ variant: "outline" })} prefetch={false}>Compare trained models</Link>
       </div>
+      {data.live_accuracy && <LiveAccuracyPanel data={data.live_accuracy} />}
       <ForecastPanel data={data} />
       {benchmark ? <Panel title="Archive benchmark" subtitle="Scored forecast pairs under the simulated reporting delay">
         <Table columns={["Station", "Scored / usable labels", "MAE (µg/m³)", "RMSE (µg/m³)"]}>

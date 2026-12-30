@@ -1,3 +1,4 @@
+import asyncio
 import hashlib
 import logging
 import secrets
@@ -52,6 +53,7 @@ from aerosentinel.api.services import QUALITY_RULES, Services
 from aerosentinel.api.settings import APISettings
 from aerosentinel.config import Settings
 from aerosentinel.contracts import Identifier
+from aerosentinel.delhi import scoring
 from aerosentinel.governance import RecoveryError
 from aerosentinel.governance.contracts import Challenge
 from aerosentinel.lake.storage import LakeError
@@ -99,6 +101,7 @@ def create_app(
     services: Services | None = None,
     principals: list[Principal] | None = None,
     engine: sa.Engine | None = None,
+    schedule_delhi: bool = False,
 ) -> FastAPI:
     identities = api.principals() if principals is None else principals
     data = services or Services(settings, api)
@@ -107,10 +110,21 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        stop = asyncio.Event()
+        scheduler = (
+            asyncio.create_task(scoring.run(settings.workspace_dir / "delhi", stop))
+            if schedule_delhi
+            else None
+        )
         try:
             yield
         finally:
-            engine.dispose()
+            stop.set()
+            try:
+                if scheduler is not None:
+                    await scheduler
+            finally:
+                engine.dispose()
 
     app = FastAPI(
         title="AeroSentinel operational API",
