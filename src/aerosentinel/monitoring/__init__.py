@@ -1,0 +1,1 @@
+"""Deterministic, windowed operational monitoring."""

@@ -1,0 +1,319 @@
+name: aerosentinel
+
+x-local-logs: &local-logs
+  driver: json-file
+  options:
+    max-size: 8m
+    max-file: "2"
+
+x-python-app: &python-app
+  image: aerosentinel-python:layer10
+  build:
+    context: ..
+    dockerfile: infra/python.Dockerfile
+  init: true
+  mem_limit: 1024m
+  cpus: 1.0
+  logging: *local-logs
+  environment: &app-env
+    AEROSENTINEL_WORKSPACE_DIR: /data
+    AEROSENTINEL_POSTGRES_HOST: postgres
+    AEROSENTINEL_POSTGRES_PORT: 5432
+    AEROSENTINEL_LIFECYCLE_SECRETS: /runtime/secrets
+    AEROSENTINEL_API_KEYS_FILE: /runtime/keys.json
+    AEROSENTINEL_API_MONITOR_DATABASE: /data/monitoring/history.sqlite
+    AEROSENTINEL_API_CONTAINER_NETWORK: "true"
+    AEROSENTINEL_CONTAINER_NETWORK: "1"
+    AEROSENTINEL_KAFKA_BROKERS: redpanda:9092
+    AEROSENTINEL_TOPIC_PREFIX: ${AEROSENTINEL_TOPIC_PREFIX:-aerosentinel}
+    AEROSENTINEL_LAKE_ENDPOINT: http://seaweedfs:8333
+    AEROSENTINEL_LAKE_BUCKET: ${AEROSENTINEL_LAKE_BUCKET:-aerosentinel-lake}
+    AEROSENTINEL_MLFLOW_MODEL: ${AEROSENTINEL_MLFLOW_MODEL:-aerosentinel-pm25}
+    DAGSTER_HOME: /data/dagster
+    OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://collector:4318/v1/traces
+    OMP_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    POLARS_MAX_THREADS: "2"
+    AEROSENTINEL_OLLAMA_URL: ${AEROSENTINEL_OLLAMA_URL:-http://127.0.0.1:11434}
+    AEROSENTINEL_ALLOW_HOST_OLLAMA: ${AEROSENTINEL_ALLOW_HOST_OLLAMA:-0}
+    CREWAI_DISABLE_TELEMETRY: "true"
+    DO_NOT_TRACK: "1"
+
+services:
+  redpanda:
+    image: docker.redpanda.com/redpandadata/redpanda:v26.2.4@sha256:c98c2f04a751e6646012cc701bac5183252cee44c88ba1dfa412e4c7124f2e89
+    profiles: [streaming, demo]
+    mem_limit: 1536m
+    cpus: 1.0
+    logging: *local-logs
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --memory=1G
+      - --reserve-memory=0M
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://127.0.0.1:${AEROSENTINEL_KAFKA_PORT:-19092}
+    ports:
+      - "127.0.0.1:${AEROSENTINEL_KAFKA_PORT:-19092}:19092"
+    volumes:
+      - redpanda_data:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "health", "-X", "brokers=127.0.0.1:9092", "--exit-when-healthy"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 10s
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.27@sha256:62521129b7f2a66f7f0b4e4be612736ff0989e9e502746f3dc42de4e7b54c9d8
+    profiles: [lake, minimal, demo]
+    command: ["mini", "-dir=/data", "-ip.bind=0.0.0.0"]
+    mem_limit: 768m
+    cpus: 0.75
+    logging: *local-logs
+    ports:
+      - "127.0.0.1:${AEROSENTINEL_S3_PORT:-18333}:8333"
+    volumes:
+      - lake_data:/data
+    healthcheck:
+      test: [CMD, wget, "-q", "-O", /dev/null, "http://127.0.0.1:8333/"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  postgres:
+    image: postgres:17.12-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+    profiles: [metadata, minimal, demo]
+    mem_limit: 512m
+    cpus: 0.75
+    logging: *local-logs
+    environment:
+      POSTGRES_DB: aerosentinel
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    ports:
+      - "127.0.0.1:${AEROSENTINEL_POSTGRES_PORT:-15432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-d", "aerosentinel", "-U", "postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  broker-setup:
+    image: docker.redpanda.com/redpandadata/redpanda:v26.2.4@sha256:c98c2f04a751e6646012cc701bac5183252cee44c88ba1dfa412e4c7124f2e89
+    profiles: [demo]
+    depends_on:
+      redpanda: {condition: service_healthy}
+    entrypoint: [/bin/sh, -ec]
+    command:
+      - |
+        rpk -X admin.hosts=redpanda:9644 cluster config set enable_consumer_group_metrics '["group","consumer_lag"]'
+        rpk -X admin.hosts=redpanda:9644 cluster config set consumer_group_lag_collection_interval_sec 10
+    mem_limit: 128m
+    cpus: 0.25
+    logging: *local-logs
+
+  bootstrap:
+    <<: *python-app
+    profiles: [demo]
+    user: "0:0"
+    command: [bootstrap]
+    mem_limit: 384m
+    depends_on:
+      postgres: {condition: service_healthy}
+    environment:
+      <<: *app-env
+      AEROSENTINEL_POSTGRES_BOOTSTRAP_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes:
+      - demo_provisioning:/provisioning
+      - demo_runtime:/runtime
+      - demo_state:/data
+      - demo_viewer:/viewer
+
+  api:
+    <<: *python-app
+    profiles: [demo]
+    restart: unless-stopped
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      seaweedfs: {condition: service_healthy}
+    environment:
+      <<: *app-env
+      AEROSENTINEL_METRICS_PORT: 9100
+      AEROSENTINEL_API_INGESTION_METRICS_PORT: 9102
+    ports:
+      - "127.0.0.1:${AEROSENTINEL_API_PORT:-8080}:8080"
+    volumes:
+      - demo_runtime:/runtime:ro
+      - demo_state:/data
+    # Liveness allows the operator to seed a champion on an empty deployment.
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 8s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  worker:
+    <<: *python-app
+    profiles: [demo]
+    command: [worker]
+    restart: unless-stopped
+    mem_limit: 1536m
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      seaweedfs: {condition: service_healthy}
+    environment:
+      <<: *app-env
+      AEROSENTINEL_METRICS_PORT: 9101
+    volumes:
+      - demo_runtime:/runtime:ro
+      - demo_state:/data
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9101/metrics', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  consumer:
+    <<: *python-app
+    profiles: [demo]
+    command: [ingestion]
+    restart: unless-stopped
+    mem_limit: 384m
+    cpus: 0.5
+    depends_on:
+      bootstrap: {condition: service_completed_successfully}
+      broker-setup: {condition: service_completed_successfully}
+    environment:
+      <<: *app-env
+      AEROSENTINEL_METRICS_PORT: 9102
+    volumes:
+      - demo_state:/data
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9102/metrics', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+
+  web:
+    profiles: [demo]
+    image: aerosentinel-web:layer10
+    build:
+      context: ..
+      dockerfile: infra/web.Dockerfile
+    init: true
+    restart: unless-stopped
+    mem_limit: 384m
+    cpus: 0.5
+    logging: *local-logs
+    depends_on:
+      api: {condition: service_healthy}
+    environment:
+      AEROSENTINEL_WEB_API_URL: http://api:8080
+      AEROSENTINEL_WEB_CONTAINER_NETWORK: "1"
+      AEROSENTINEL_WEB_VIEWER_KEY_FILE: /viewer/viewer.token
+    ports:
+      - "127.0.0.1:${AEROSENTINEL_WEB_PORT:-3000}:3000"
+    volumes:
+      - demo_viewer:/viewer:ro
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 8
+
+  collector:
+    profiles: [demo, telemetry]
+    image: otel/opentelemetry-collector:0.143.0@sha256:e94651f4a264e36b6009fae118b45c034a93b7ea5fe7f6b29f9d4a0196d19541
+    command: ["--config=/etc/otelcol/config.yaml"]
+    mem_limit: 160m
+    cpus: 0.4
+    logging: *local-logs
+    depends_on: [jaeger]
+    ports:
+      - "127.0.0.1:${AEROSENTINEL_OTLP_PORT:-14318}:4318"
+      - "127.0.0.1:${AEROSENTINEL_COLLECTOR_HEALTH_PORT:-13133}:13133"
+    volumes:
+      - ./telemetry/collector.yaml:/etc/otelcol/config.yaml:ro
+
+  jaeger:
+    profiles: [demo, telemetry]
+    image: jaegertracing/all-in-one:1.76.0@sha256:ab6f1a1f0fb49ea08bcd19f6b84f6081d0d44b364b6de148e1798eb5816bacac
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+      MEMORY_MAX_TRACES: "2000"
+    mem_limit: 192m
+    cpus: 0.35
+    logging: *local-logs
+    ports:
+      - "127.0.0.1:${AEROSENTINEL_JAEGER_PORT:-16686}:16686"
+
+  prometheus:
+    profiles: [demo, telemetry]
+    image: prom/prometheus:v3.9.1@sha256:1f0f50f06acaceb0f5670d2c8a658a599affe7b0d8e78b898c1035653849a702
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus", "--storage.tsdb.retention.time=7d", "--storage.tsdb.retention.size=512MB"]
+    mem_limit: 256m
+    cpus: 0.4
+    logging: *local-logs
+    ports:
+      - "127.0.0.1:${AEROSENTINEL_PROMETHEUS_PORT:-19090}:9090"
+    volumes:
+      - ./telemetry/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    healthcheck:
+      test: [CMD, wget, "-q", "-O", /dev/null, "http://127.0.0.1:9090/-/ready"]
+      interval: 8s
+      timeout: 3s
+      retries: 8
+
+  grafana:
+    profiles: [demo, telemetry]
+    image: grafana/grafana:12.3.1@sha256:2175aaa91c96733d86d31cf270d5310b278654b03f5718c59de12a865380a31f
+    depends_on:
+      prometheus: {condition: service_healthy}
+    mem_limit: 300m
+    cpus: 0.5
+    logging: *local-logs
+    environment:
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+    ports:
+      - "127.0.0.1:${AEROSENTINEL_GRAFANA_PORT:-13000}:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./telemetry/grafana:/etc/grafana/provisioning:ro
+      - ./telemetry/dashboards:/etc/grafana/dashboards:ro
+    healthcheck:
+      test: [CMD, wget, "-q", "-O", /dev/null, "http://127.0.0.1:3000/api/health"]
+      interval: 8s
+      timeout: 3s
+      retries: 10
+
+secrets:
+  postgres_password:
+    file: ${AEROSENTINEL_POSTGRES_PASSWORD_FILE:-../.aerosentinel/secrets/postgres_password}
+
+volumes:
+  redpanda_data:
+  postgres_data:
+  lake_data:
+  demo_provisioning:
+  demo_runtime:
+  demo_state:
+  demo_viewer:
+  prometheus_data:
+  grafana_data:

@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools==82.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aerosentinel"
+version = "0.1.0"
+description = "Local ML reliability platform for PM2.5 forecasting"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "alembic==1.20.1",
+    "anyio>=4,<5",
+    "boto3==1.42.0",
+    "confluent-kafka==2.12.2",
+    "crewai==1.15.46",
+    "dagster==1.12.10",
+    "dagster-postgres==0.28.10",
+    "dagster-webserver==1.12.10",
+    "duckdb==1.5.6",
+    "evidently==0.7.18",
+    "fastapi==0.170.2",
+    "joblib==1.6.0",
+    "mlflow==3.8.1",
+    "mcp>=1.26,<2",
+    "numpy==2.5.5",
+    "pandera[polars]==0.29.0",
+    "polars==1.35.2",
+    "prometheus-client==0.24.1",
+    "psycopg2-binary==2.9.11",
+    "psutil>=7.2,<8",
+    "pydantic>=2.11,<3",
+    "pydantic-settings>=2.10,<3",
+    "scikit-learn==1.7.2",
+    "scipy==1.18.1",
+    "xgboost==3.5.0",
+    "opentelemetry-api==1.46.2",
+    "opentelemetry-sdk==1.46.2",
+    "opentelemetry-exporter-otlp-proto-http==1.46.2",
+    "optuna==4.6.0",
+    "pandas==2.3.3",
+    "shap==0.49.1",
+    "sqlalchemy>=2.0,<2.1",
+    "threadpoolctl==3.8.0",
+    "uvicorn==0.58.0",
+]
+
+[project.scripts]
+aerosentinel = "aerosentinel.cli:main"
+aerosentinel-api = "aerosentinel.api.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx==0.28.1",
+    "pre-commit==4.6.0",
+    "pytest>=8.4,<9",
+    "ruff>=0.15.10,<0.16",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+markers = [
+    "api_integration: requires a disposable local PostgreSQL operations database",
+    "integration: requires a local Redpanda broker",
+    "lake_integration: requires a local S3 object store",
+    "lifecycle_integration: requires the local PostgreSQL and S3 lifecycle services",
+    "governance_integration: requires the local PostgreSQL recovery ledger",
+    "ollama_integration: requires a local Ollama endpoint and the investigated 4B model",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

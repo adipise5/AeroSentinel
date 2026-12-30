@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: AeroSentinel
+    type: file
+    folder: AeroSentinel
+    disableDeletion: true
+    allowUiUpdates: false
+    options:
+      path: /etc/grafana/dashboards

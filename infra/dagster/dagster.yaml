@@ -1,0 +1,6 @@
+storage:
+  postgres:
+    postgres_url:
+      env: AEROSENTINEL_DAGSTER_STORAGE_URI
+telemetry:
+  enabled: false

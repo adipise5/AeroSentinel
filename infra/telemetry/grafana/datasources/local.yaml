@@ -1,0 +1,15 @@
+apiVersion: 1
+datasources:
+  - name: AeroSentinel Prometheus
+    uid: aero-prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+  - name: AeroSentinel Jaeger
+    uid: aero-jaeger
+    type: jaeger
+    access: proxy
+    url: http://jaeger:16686
+    editable: false

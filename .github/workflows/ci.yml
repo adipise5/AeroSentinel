@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-15]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.14.0"
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run --locked pre-commit run --all-files
+      - run: uv run --locked pytest
+      - run: uv run --locked aerosentinel doctor
+
+  web:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: docker compose -f infra/compose.yaml --profile '*' config --quiet
+      - run: docker compose -f infra/compose.yaml --profile demo build api web
+      - run: docker run --rm --entrypoint aerosentinel aerosentinel-python:layer10 doctor
+      - run: docker run --rm --entrypoint node aerosentinel-web:layer10 --check server.js
+      - run: |
+          docker run --rm --entrypoint promtool -v "$PWD/infra/telemetry:/telemetry:ro" \
+            prom/prometheus:v3.9.1@sha256:1f0f50f06acaceb0f5670d2c8a658a599affe7b0d8e78b898c1035653849a702 \
+            check config /telemetry/prometheus.yaml
+
+  scans:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.14.0"
+      - name: Scan repository history for credentials
+        run: |
+          docker run --rm --mount "type=bind,source=$PWD,target=/repo,readonly" \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+            ghcr.io/gitleaks/gitleaks:v8.30.0@sha256:691af3c7c5a48b16f187ce3446d5f194838f91238f27270ed36eef6359a574d9 \
+            git --redact /repo
+      - name: Scan frontend runtime dependencies
+        run: npm --prefix web audit --omit=dev --audit-level=high
+      - name: Scan locked Python dependencies
+        run: |
+          uv export --locked --no-dev --no-emit-project --quiet -o /tmp/aerosentinel-requirements.txt
+          uvx --from pip-audit==2.10.0 pip-audit --no-deps --disable-pip -r /tmp/aerosentinel-requirements.txt

@@ -1,0 +1,156 @@
+{
+  "controlled": {
+    "executions": [
+      {
+        "expected_state": "completed",
+        "matched_expected": true,
+        "measurements_ms": {
+          "promotion_ms": 133.484,
+          "shadow_ms": 131.3637
+        },
+        "test": "test_promotion_decision[better-completed]"
+      },
+      {
+        "expected_state": "rejected",
+        "matched_expected": true,
+        "measurements_ms": {
+          "promotion_ms": 46.8941,
+          "shadow_ms": 168.8419
+        },
+        "test": "test_promotion_decision[worse-rejected]"
+      },
+      {
+        "expected_state": "rejected",
+        "matched_expected": true,
+        "measurements_ms": {
+          "promotion_ms": 53.6215,
+          "shadow_ms": 109.1249
+        },
+        "test": "test_promotion_decision[station_regression-rejected]"
+      },
+      {
+        "expected_state": "failed",
+        "matched_expected": true,
+        "measurements_ms": {
+          "promotion_ms": 82.2341,
+          "shadow_ms": 134.2765
+        },
+        "test": "test_promotion_decision[corrupted_artifact-failed]"
+      },
+      {
+        "expected_state": "failed",
+        "matched_expected": true,
+        "measurements_ms": {
+          "promotion_ms": 68.6642,
+          "shadow_ms": 122.317
+        },
+        "test": "test_promotion_decision[loading_failure-failed]"
+      },
+      {
+        "measurements_ms": {
+          "rollback_ms": 99.4521
+        },
+        "test": "test_rollback_and_retryable_alias_reconciliation"
+      },
+      {
+        "measurements_ms": {
+          "failed_training_ms": 236.7278
+        },
+        "test": "test_training_failure_repeated_incidents_and_operator_abandon"
+      },
+      {
+        "measurements_ms": {
+          "promotion_race_ms": 139.3953
+        },
+        "test": "test_concurrent_duplicates_and_conflicting_approved_promotions"
+      }
+    ],
+    "paired_labels_per_station": 40,
+    "promotion_decisions_matched": 5,
+    "promotion_decisions_tested": 5,
+    "stations": 3
+  },
+  "historical_shadow": {
+    "development_snapshot": "b0751c1cae5e8c2e22f21ba57b6f4889202065801b71d45bbb422366edacea82",
+    "execution_seconds": 0.9963,
+    "result": {
+      "candidate": {
+        "package_sha256": "f74ec193ada5f7f7f17267a47917139cc85d6e963211035ea16368af7005c2f5",
+        "schema_version": 1,
+        "version": 2
+      },
+      "champion": {
+        "package_sha256": "faf0247842818c48ea39e94bc48f83f1a40970d13c37f83965fc6167b3876ae9",
+        "schema_version": 1,
+        "version": 1
+      },
+      "gates": {
+        "every_station": true,
+        "label_coverage": true,
+        "latency": true,
+        "mae_improvement": false,
+        "quality": true,
+        "reproducibility": true,
+        "rmse": true
+      },
+      "label_cutoff": "2014-04-08T01:00:00+00:00",
+      "latency_p95_ms": 4.9884894,
+      "latency_samples": 32,
+      "overall": {
+        "challenger_mae": 10.366733466933868,
+        "challenger_rmse": 24.727492751906553,
+        "champion_mae": 10.366733466933868,
+        "champion_rmse": 24.727492751906553,
+        "n": 499
+      },
+      "passed": false,
+      "quarantine_rate": 0.0,
+      "required_mae_improvement": 1.0,
+      "stations": {
+        "aotizhongxin": {
+          "challenger_mae": 9.886227544910179,
+          "challenger_rmse": 16.07188194399016,
+          "champion_mae": 9.886227544910179,
+          "champion_rmse": 16.07188194399016,
+          "eligible": 167,
+          "max_mae_increase": 2.0,
+          "n": 167,
+          "passed": true
+        },
+        "changping": {
+          "challenger_mae": 13.614457831325302,
+          "challenger_rmse": 37.163753555221696,
+          "champion_mae": 13.614457831325302,
+          "champion_rmse": 37.163753555221696,
+          "eligible": 167,
+          "max_mae_increase": 2.0421686746987953,
+          "n": 166,
+          "passed": true
+        },
+        "dingling": {
+          "challenger_mae": 7.602409638554217,
+          "challenger_rmse": 14.036527219563327,
+          "champion_mae": 7.602409638554217,
+          "champion_rmse": 14.036527219563327,
+          "eligible": 167,
+          "max_mae_increase": 2.0,
+          "n": 166,
+          "passed": true
+        }
+      },
+      "window": {
+        "end": "2014-04-08T00:00:00Z",
+        "schema_version": 1,
+        "snapshot": "f436cc12f1dc81dc979cb54d9da71a7e7e5fd5e1ad7d1ad71afaf231399dc5fc",
+        "start": "2014-04-01T00:00:00Z"
+      }
+    }
+  },
+  "runtime": {
+    "architecture": "arm64",
+    "os": "Darwin",
+    "processor": "Apple M4",
+    "python": "3.12"
+  },
+  "schema_version": 1
+}

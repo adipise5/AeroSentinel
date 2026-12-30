@@ -1,0 +1,11 @@
+# ADR 0005 · Forecast selection and held-out evaluation
+
+Use the verified Gold feature and label files from a single S3 manifest. Join on station and forecast origin, validate the target horizon, and use an explicit model feature allowlist. Forecasts default to one hour. A Gold build can specify another positive integer horizon. The seasonal reference uses the most recent hourly observation at the target's UTC hour at or before the origin. Its own arrival must satisfy the point-in-time cutoff.
+
+The experiment runs in two stages. Selection reads development rows and retains only labels whose target time and availability fall within the relevant split cutoff. Three expanding walk-forward folds inside training supply the Optuna objective. Preprocessing is fitted independently inside each fit. A separate chronological validation period ranks the five candidates by MAE with RMSE as the tie-breaker. Then the fixed candidates are refitted on eligible development rows and saved with digests.
+
+The evaluation command scores the frozen artifacts on the held-out period. It records the digest of the selection file, requires the matching Gold manifest, and creates a new result file. The final period is reserved for this audit. Future promotion experiments will need development data or a new holdout.
+
+Persistence uses the origin-hour measurement. Seasonal-naive uses the seasonal reference and falls back to persistence if it is missing. Both fall back to a training-only target median when necessary. All candidates score the same eligible observations, and the report exposes fallback counts. Linear regression, Random Forest and XGBoost use median imputation and known station indicators. Predictions from learned models are clipped at zero.
+
+Optuna spends at most 12 sequential trials per tree model, with six by default, and uses fixed seeds and one learner thread. SHAP operates on a seeded validation sample. Linear and Random Forest use the SHAP package explainers. XGBoost uses native TreeSHAP contributions in a SHAP explanation because its current vector intercept representation is incompatible with the pinned SHAP model parser. Attribution describes the raw model output before clipping. [XGBoost prediction API](https://xgboost.readthedocs.io/en/stable/python/python_api.html)

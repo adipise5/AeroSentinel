@@ -1,0 +1,4129 @@
+{
+  "local_jobs": {
+    "approved_retraining_job_wall_seconds": 8.063,
+    "challenger": 2,
+    "observed_metrics": {
+      "agent_seconds": [
+        30.700190722000002
+      ],
+      "consumer_commits": [
+        0.0
+      ],
+      "incident_count": [
+        1.0
+      ],
+      "model_errors": [
+        7.333333333333333,
+        8.04155872120988
+      ],
+      "prediction_seconds": [
+        0.03198679199999788
+      ],
+      "recovery_seconds": [
+        7.063286170000026
+      ],
+      "resumed_group_lag": [
+        0.0
+      ],
+      "training_seconds": [
+        4.968528251999999
+      ],
+      "validation_counts": [
+        0.0,
+        0.0
+      ]
+    },
+    "prediction_model_version": 1,
+    "single_agent_job_wall_seconds": 32.259
+  },
+  "native_ollama": {
+    "model": "qwen3.5:4b",
+    "model_size_vram_reported_bytes": 3088926636
+  },
+  "platform": "Apple Silicon MacBook Air M4; Docker Desktop Linux ARM64",
+  "replay": {
+    "acknowledged": 7128,
+    "controlled_rejected_records": 1,
+    "durable_unique_observations": 7128,
+    "paused_lag_messages": 7128,
+    "resumed_lag_messages": 0
+  },
+  "resource_samples": {
+    "demo_forecast_investigation_and_retraining": {
+      "engine": {
+        "arch": "aarch64",
+        "cpus": 10,
+        "memory_bytes": 8319504384
+      },
+      "median_cpu_percent": 51.434999999999995,
+      "median_memory_bytes": 2919298498.5,
+      "peak_cpu_percent": 151.07,
+      "peak_memory_bytes": 3039444336,
+      "project": "aerosentinel-layer10",
+      "sample_interval_seconds": 2.0,
+      "samples": [
+        {
+          "at": "2026-12-30T06:15:12.154261+00:00",
+          "containers": [
+            {
+              "cpu_percent": 24.48,
+              "memory_bytes": 178677350,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 99.54,
+              "memory_bytes": 610061517,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.36,
+              "memory_bytes": 274202624,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 19.45,
+              "memory_bytes": 144913203,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 295593574,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 155713536,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 160327270,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.31,
+              "memory_bytes": 67580723,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.36,
+              "memory_bytes": 298110157,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.7,
+              "memory_bytes": 32726057,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 5.48,
+              "memory_bytes": 110939341,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 151.07,
+          "total_memory_bytes": 2328845352
+        },
+        {
+          "at": "2026-12-30T06:15:16.381625+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.54,
+              "memory_bytes": 165360435,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 100.48,
+              "memory_bytes": 685558989,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.51,
+              "memory_bytes": 274202624,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 143864627,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.37,
+              "memory_bytes": 295488717,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.08,
+              "memory_bytes": 155398963,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 3.02,
+              "memory_bytes": 161690419,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 67056435,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.62,
+              "memory_bytes": 298424730,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.34,
+              "memory_bytes": 32285655,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 4.47,
+              "memory_bytes": 109890765,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 110.44,
+          "total_memory_bytes": 2389222359
+        },
+        {
+          "at": "2026-12-30T06:15:20.554125+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 165465293,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 99.45,
+              "memory_bytes": 780245402,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 274307482,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 143864627,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.4,
+              "memory_bytes": 295488717,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 155398963,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 160222413,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 67056435,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.21,
+              "memory_bytes": 298634445,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.12,
+              "memory_bytes": 32694600,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 3.01,
+              "memory_bytes": 112617062,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 103.52,
+          "total_memory_bytes": 2485995439
+        },
+        {
+          "at": "2026-12-30T06:15:24.720651+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.14,
+              "memory_bytes": 165675008,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 81.7,
+              "memory_bytes": 877553254,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.5,
+              "memory_bytes": 274097766,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 144493773,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 6.3,
+              "memory_bytes": 115133645,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.05,
+              "memory_bytes": 155713536,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 2.03,
+              "memory_bytes": 160641843,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 67066921,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.36,
+              "memory_bytes": 297900442,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 21.59,
+              "memory_bytes": 43211817,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 7.97,
+              "memory_bytes": 127716557,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 120.66,
+          "total_memory_bytes": 2429204562
+        },
+        {
+          "at": "2026-12-30T06:15:28.893245+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.12,
+              "memory_bytes": 166199296,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 99.73,
+              "memory_bytes": 947493274,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.39,
+              "memory_bytes": 274202624,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 144284058,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.32,
+              "memory_bytes": 120900813,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.05,
+              "memory_bytes": 155713536,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.65,
+              "memory_bytes": 160746701,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 67066921,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.81,
+              "memory_bytes": 298529587,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.19,
+              "memory_bytes": 41156608,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 4.25,
+              "memory_bytes": 132120576,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 106.53,
+          "total_memory_bytes": 2508413994
+        },
+        {
+          "at": "2026-12-30T06:15:33.015006+00:00",
+          "containers": [
+            {
+              "cpu_percent": 15.01,
+              "memory_bytes": 177209344,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 100.03,
+              "memory_bytes": 947388416,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.28,
+              "memory_bytes": 273888051,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 144284058,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 1.5,
+              "memory_bytes": 121320243,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 155713536,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 1.56,
+              "memory_bytes": 160746701,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 67066921,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 4.14,
+              "memory_bytes": 298319872,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 6.88,
+              "memory_bytes": 44700795,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 6.7,
+              "memory_bytes": 136419738,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 136.18,
+          "total_memory_bytes": 2527057675
+        },
+        {
+          "at": "2026-12-30T06:15:37.133967+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.12,
+              "memory_bytes": 165150720,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 98.48,
+              "memory_bytes": 646342246,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.55,
+              "memory_bytes": 274412339,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 144284058,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.28,
+              "memory_bytes": 120900813,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 155503821,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 160432128,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 67066921,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.25,
+              "memory_bytes": 297900442,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.16,
+              "memory_bytes": 36878418,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 3.1,
+              "memory_bytes": 144913203,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 103.05,
+          "total_memory_bytes": 2213785109
+        },
+        {
+          "at": "2026-12-30T06:15:41.243047+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.16,
+              "memory_bytes": 165989581,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 101.89,
+              "memory_bytes": 758854451,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.43,
+              "memory_bytes": 274202624,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 144284058,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 3.18,
+              "memory_bytes": 123312538,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 155503821,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 163158426,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 67066921,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 1.37,
+              "memory_bytes": 298949018,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.21,
+              "memory_bytes": 36647731,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 3.0,
+              "memory_bytes": 144284058,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 110.29,
+          "total_memory_bytes": 2332253227
+        },
+        {
+          "at": "2026-12-30T06:15:45.399401+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.25,
+              "memory_bytes": 165989581,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 99.69,
+              "memory_bytes": 881642701,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.55,
+              "memory_bytes": 273888051,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 144808346,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.26,
+              "memory_bytes": 122578534,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 155503821,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.17,
+              "memory_bytes": 163263283,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 67066921,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.27,
+              "memory_bytes": 298529587,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.19,
+              "memory_bytes": 36752589,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 3.45,
+              "memory_bytes": 143969485,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 104.88,
+          "total_memory_bytes": 2453992899
+        },
+        {
+          "at": "2026-12-30T06:15:49.516424+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 165465293,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 99.14,
+              "memory_bytes": 633864192,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 20.91,
+              "memory_bytes": 275985203,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 144598630,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.21,
+              "memory_bytes": 122368819,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.07,
+              "memory_bytes": 155713536,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 163053568,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.21,
+              "memory_bytes": 67329065,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.31,
+              "memory_bytes": 298215014,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.66,
+              "memory_bytes": 38828769,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 3.51,
+              "memory_bytes": 144703488,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 125.13,
+          "total_memory_bytes": 2210125577
+        },
+        {
+          "at": "2026-12-30T06:15:53.642259+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.14,
+              "memory_bytes": 165465293,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 99.53,
+              "memory_bytes": 735471206,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.87,
+              "memory_bytes": 282276659,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 19.29,
+              "memory_bytes": 145437491,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.32,
+              "memory_bytes": 122683392,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.05,
+              "memory_bytes": 155713536,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.49,
+              "memory_bytes": 162319565,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 67224207,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 5.09,
+              "memory_bytes": 299158733,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 5.32,
+              "memory_bytes": 38650511,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 3.63,
+              "memory_bytes": 143969485,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 134.74,
+          "total_memory_bytes": 2318370078
+        },
+        {
+          "at": "2026-12-30T06:15:57.770525+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.13,
+              "memory_bytes": 165570150,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 102.1,
+              "memory_bytes": 910688256,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.26,
+              "memory_bytes": 282066944,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 145122918,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 1.91,
+              "memory_bytes": 126667981,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.05,
+              "memory_bytes": 155503821,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 162843853,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 67486351,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.42,
+              "memory_bytes": 298529587,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.12,
+              "memory_bytes": 38367396,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 4.68,
+              "memory_bytes": 145122918,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 109.93,
+          "total_memory_bytes": 2497970175
+        },
+        {
+          "at": "2026-12-30T06:16:01.863927+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.31,
+              "memory_bytes": 166094438,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 98.73,
+              "memory_bytes": 864760627,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.17,
+              "memory_bytes": 282276659,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 144808346,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.15,
+              "memory_bytes": 126563123,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.14,
+              "memory_bytes": 156237824,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 162319565,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.16,
+              "memory_bytes": 67738010,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.2,
+              "memory_bytes": 298424730,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 3.37,
+              "memory_bytes": 49576673,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 3.37,
+              "memory_bytes": 144808346,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 106.6,
+          "total_memory_bytes": 2463608341
+        },
+        {
+          "at": "2026-12-30T06:16:05.948199+00:00",
+          "containers": [
+            {
+              "cpu_percent": 14.84,
+              "memory_bytes": 165989581,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.51,
+              "memory_bytes": 659659162,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 98.6,
+              "memory_bytes": 376648499,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 3.72,
+              "memory_bytes": 176894771,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.13,
+              "memory_bytes": 249980518,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.14,
+              "memory_bytes": 156028109,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 162529280,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 67517809,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.13,
+              "memory_bytes": 298215014,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 49775903,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 1.59,
+              "memory_bytes": 144388915,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 119.81,
+          "total_memory_bytes": 2507627561
+        },
+        {
+          "at": "2026-12-30T06:16:10.036778+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 165884723,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.64,
+              "memory_bytes": 660288307,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 92.64,
+              "memory_bytes": 654521139,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 176580198,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.27,
+              "memory_bytes": 250190234,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 156342682,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 162319565,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 68042097,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.17,
+              "memory_bytes": 298424730,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 49545216,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 1.87,
+              "memory_bytes": 144388915,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 95.86,
+          "total_memory_bytes": 2786527806
+        },
+        {
+          "at": "2026-12-30T06:16:14.169559+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.13,
+              "memory_bytes": 166199296,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.77,
+              "memory_bytes": 660393165,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 1.11,
+              "memory_bytes": 860146893,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 14.31,
+              "memory_bytes": 177104486,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 1.44,
+              "memory_bytes": 250295091,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.55,
+              "memory_bytes": 156657254,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.22,
+              "memory_bytes": 162634138,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.14,
+              "memory_bytes": 67800924,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 4.06,
+              "memory_bytes": 298739302,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 4.29,
+              "memory_bytes": 50467963,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 6.64,
+              "memory_bytes": 144913203,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 33.66,
+          "total_memory_bytes": 2995351715
+        },
+        {
+          "at": "2026-12-30T06:16:18.280896+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 165779866,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.95,
+              "memory_bytes": 660393165,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.72,
+              "memory_bytes": 859937178,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176685056,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.16,
+              "memory_bytes": 249980518,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.16,
+              "memory_bytes": 158544691,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.05,
+              "memory_bytes": 162319565,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 67612180,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 3.09,
+              "memory_bytes": 298949018,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 3.1,
+              "memory_bytes": 50079990,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 3.7,
+              "memory_bytes": 145122918,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 12.07,
+          "total_memory_bytes": 2995404145
+        },
+        {
+          "at": "2026-12-30T06:16:22.370865+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 166199296,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.93,
+              "memory_bytes": 660393165,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 1.35,
+              "memory_bytes": 859937178,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.18,
+              "memory_bytes": 176580198,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.28,
+              "memory_bytes": 251658240,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.23,
+              "memory_bytes": 159068979,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 162424422,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.07,
+              "memory_bytes": 67874324,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.35,
+              "memory_bytes": 298110157,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.98,
+              "memory_bytes": 49587159,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 4.19,
+              "memory_bytes": 144913203,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 8.7,
+          "total_memory_bytes": 2996746321
+        },
+        {
+          "at": "2026-12-30T06:16:26.487465+00:00",
+          "containers": [
+            {
+              "cpu_percent": 16.07,
+              "memory_bytes": 166409011,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.82,
+              "memory_bytes": 660812595,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.71,
+              "memory_bytes": 860042035,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176580198,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.26,
+              "memory_bytes": 290979840,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.21,
+              "memory_bytes": 158544691,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.17,
+              "memory_bytes": 163158426,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.09,
+              "memory_bytes": 67874324,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.26,
+              "memory_bytes": 298844160,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.09,
+              "memory_bytes": 49996104,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 2.77,
+              "memory_bytes": 144179200,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 21.45,
+          "total_memory_bytes": 3037420584
+        },
+        {
+          "at": "2026-12-30T06:16:30.591852+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.08,
+              "memory_bytes": 166723584,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.57,
+              "memory_bytes": 660183450,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.76,
+              "memory_bytes": 860671181,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176580198,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.21,
+              "memory_bytes": 293076992,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.25,
+              "memory_bytes": 158754406,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 162319565,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 68136468,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 298844160,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 49660559,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 2.91,
+              "memory_bytes": 144493773,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 5.14,
+          "total_memory_bytes": 3039444336
+        },
+        {
+          "at": "2026-12-30T06:16:34.700821+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 166199296,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.5,
+              "memory_bytes": 660183450,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.85,
+              "memory_bytes": 860566323,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 1.05,
+              "memory_bytes": 177628774,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.21,
+              "memory_bytes": 292238131,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.16,
+              "memory_bytes": 158754406,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 162634138,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.05,
+              "memory_bytes": 67371008,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.23,
+              "memory_bytes": 298529587,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 3.0,
+              "memory_bytes": 49828332,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 3.17,
+              "memory_bytes": 144598630,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 9.42,
+          "total_memory_bytes": 3038532075
+        },
+        {
+          "at": "2026-12-30T06:16:38.802401+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 165989581,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 1.18,
+              "memory_bytes": 659659162,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 47.02,
+              "memory_bytes": 696569037,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176685056,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 292447846,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 158020403,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 162634138,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 67371008,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 2.54,
+              "memory_bytes": 298634445,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 15.3,
+              "memory_bytes": 56874762,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 2.84,
+              "memory_bytes": 147534643,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 69.21,
+          "total_memory_bytes": 2882420081
+        },
+        {
+          "at": "2026-12-30T06:16:42.875681+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.05,
+              "memory_bytes": 165884723,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.32,
+              "memory_bytes": 660707738,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 99.38,
+              "memory_bytes": 738512077,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176685056,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 292447846,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.07,
+              "memory_bytes": 158754406,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 162634138,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 67916268,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.25,
+              "memory_bytes": 298529587,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.25,
+              "memory_bytes": 55731814,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 2.58,
+              "memory_bytes": 147534643,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 103.04,
+          "total_memory_bytes": 2925338296
+        },
+        {
+          "at": "2026-12-30T06:16:46.980764+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.09,
+              "memory_bytes": 166409011,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.15,
+              "memory_bytes": 660707738,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.38,
+              "memory_bytes": 729704038,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176685056,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.22,
+              "memory_bytes": 292447846,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.13,
+              "memory_bytes": 158544691,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.35,
+              "memory_bytes": 163158426,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.08,
+              "memory_bytes": 68681728,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.29,
+              "memory_bytes": 298424730,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.19,
+              "memory_bytes": 61184410,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 2.33,
+              "memory_bytes": 146486067,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 4.21,
+          "total_memory_bytes": 2922433741
+        },
+        {
+          "at": "2026-12-30T06:16:51.085892+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.07,
+              "memory_bytes": 165779866,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.13,
+              "memory_bytes": 659659162,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 2.56,
+              "memory_bytes": 730333184,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176685056,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.16,
+              "memory_bytes": 292657562,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 157705830,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.27,
+              "memory_bytes": 163263283,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 67391980,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.18,
+              "memory_bytes": 298110157,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.14,
+              "memory_bytes": 61152952,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 2.89,
+              "memory_bytes": 146800640,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 6.43,
+          "total_memory_bytes": 2919539672
+        },
+        {
+          "at": "2026-12-30T06:16:55.194061+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.36,
+              "memory_bytes": 166828442,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 659764019,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.34,
+              "memory_bytes": 729704038,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 177104486,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.12,
+              "memory_bytes": 292762419,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 157705830,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.15,
+              "memory_bytes": 163158426,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 67905782,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.25,
+              "memory_bytes": 298005299,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.22,
+              "memory_bytes": 61184410,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 2.48,
+              "memory_bytes": 146905498,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 4.07,
+          "total_memory_bytes": 2921028649
+        },
+        {
+          "at": "2026-12-30T06:16:59.311640+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.08,
+              "memory_bytes": 166828442,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 659973734,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.29,
+              "memory_bytes": 729599181,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176685056,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.23,
+              "memory_bytes": 292552704,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 158020403,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 163472998,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 67391980,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.35,
+              "memory_bytes": 298739302,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.12,
+              "memory_bytes": 61614326,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 3.14,
+              "memory_bytes": 147534643,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 4.36,
+          "total_memory_bytes": 2922412769
+        },
+        {
+          "at": "2026-12-30T06:17:03.439576+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.09,
+              "memory_bytes": 166094438,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.16,
+              "memory_bytes": 660498022,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.67,
+              "memory_bytes": 730123469,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176685056,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.15,
+              "memory_bytes": 292552704,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 158020403,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.15,
+              "memory_bytes": 163053568,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 67664609,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.23,
+              "memory_bytes": 297900442,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 3.84,
+              "memory_bytes": 61582868,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 4.15,
+              "memory_bytes": 147849216,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 9.48,
+          "total_memory_bytes": 2922024795
+        },
+        {
+          "at": "2026-12-30T06:17:07.555427+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 166513869,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.14,
+              "memory_bytes": 659764019,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.45,
+              "memory_bytes": 729389466,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176685056,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 292447846,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 157705830,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 162424422,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 67402465,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.35,
+              "memory_bytes": 298949018,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.15,
+              "memory_bytes": 61079552,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 2.39,
+              "memory_bytes": 146695782,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 3.92,
+          "total_memory_bytes": 2919057325
+        },
+        {
+          "at": "2026-12-30T06:17:11.691908+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 165884723,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.16,
+              "memory_bytes": 660498022,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.36,
+              "memory_bytes": 729913754,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176685056,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 293181850,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 158754406,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 162424422,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 67402465,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.33,
+              "memory_bytes": 298110157,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.13,
+              "memory_bytes": 60754493,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 3.36,
+              "memory_bytes": 146695782,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 4.75,
+          "total_memory_bytes": 2920305130
+        },
+        {
+          "at": "2026-12-30T06:17:15.777530+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.21,
+              "memory_bytes": 167143014,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 659764019,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 729599181,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 177104486,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.14,
+              "memory_bytes": 292762419,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 157705830,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 163053568,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 67402465,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.2,
+              "memory_bytes": 298319872,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 61131981,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 2.79,
+              "memory_bytes": 146800640,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 3.95,
+          "total_memory_bytes": 2920787475
+        },
+        {
+          "at": "2026-12-30T06:17:19.890351+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.08,
+              "memory_bytes": 167038157,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.12,
+              "memory_bytes": 659868877,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.32,
+              "memory_bytes": 729599181,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176685056,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 293601280,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 158230118,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 162529280,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 67926753,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.23,
+              "memory_bytes": 299473306,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 3.2,
+              "memory_bytes": 61299753,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 3.52,
+              "memory_bytes": 147324928,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 7.79,
+          "total_memory_bytes": 2923576689
+        },
+        {
+          "at": "2026-12-30T06:17:24.014403+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 166409011,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.15,
+              "memory_bytes": 659868877,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.66,
+              "memory_bytes": 730123469,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176685056,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.53,
+              "memory_bytes": 293076992,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 158020403,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.33,
+              "memory_bytes": 162738995,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 67654124,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 3.31,
+              "memory_bytes": 298844160,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 3.96,
+              "memory_bytes": 61519954,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 3.0,
+              "memory_bytes": 149631795,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 12.12,
+          "total_memory_bytes": 2924572836
+        },
+        {
+          "at": "2026-12-30T06:17:28.127082+00:00",
+          "containers": [
+            {
+              "cpu_percent": 14.43,
+              "memory_bytes": 166933299,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 660707738,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.34,
+              "memory_bytes": 729389466,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 176685056,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.18,
+              "memory_bytes": 293391565,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 158334976,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.59,
+              "memory_bytes": 163682714,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 67664609,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.44,
+              "memory_bytes": 298634445,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.14,
+              "memory_bytes": 60764979,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 2.56,
+              "memory_bytes": 148792934,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 18.83,
+          "total_memory_bytes": 2924981781
+        }
+      ]
+    },
+    "demo_idle": {
+      "engine": {
+        "arch": "aarch64",
+        "cpus": 10,
+        "memory_bytes": 8319504384
+      },
+      "median_cpu_percent": 30.92,
+      "median_memory_bytes": 1754970193,
+      "peak_cpu_percent": 57.16,
+      "peak_memory_bytes": 1765361581,
+      "project": "aerosentinel-layer10",
+      "sample_interval_seconds": 2.0,
+      "samples": [
+        {
+          "at": "2026-12-29T20:17:24.865963+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 61331210,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.46,
+              "memory_bytes": 186227098,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 26.67,
+              "memory_bytes": 291294413,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.36,
+              "memory_bytes": 437046477,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.27,
+              "memory_bytes": 258473984,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 60439921,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.17,
+              "memory_bytes": 25008538,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 11796480,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.32,
+              "memory_bytes": 243479347,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.87,
+              "memory_bytes": 71743570,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 1.63,
+              "memory_bytes": 86360719,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 30.92,
+          "total_memory_bytes": 1733201757
+        },
+        {
+          "at": "2026-12-29T20:17:29.000898+00:00",
+          "containers": [
+            {
+              "cpu_percent": 18.73,
+              "memory_bytes": 62212014,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.13,
+              "memory_bytes": 186017382,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.19,
+              "memory_bytes": 290455552,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.36,
+              "memory_bytes": 436102758,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.22,
+              "memory_bytes": 258473984,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 61226353,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 1.61,
+              "memory_bytes": 25574769,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 11796480,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.36,
+              "memory_bytes": 244003635,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.31,
+              "memory_bytes": 72236401,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.23,
+              "memory_bytes": 86109061,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 22.18,
+          "total_memory_bytes": 1734208389
+        },
+        {
+          "at": "2026-12-29T20:17:33.125261+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 61530440,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 7.21,
+              "memory_bytes": 196293427,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 25.19,
+              "memory_bytes": 290874982,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.3,
+              "memory_bytes": 436102758,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.23,
+              "memory_bytes": 281962086,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 60450406,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 24515707,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 12058624,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 4.2,
+              "memory_bytes": 243689062,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.22,
+              "memory_bytes": 71795999,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.07,
+              "memory_bytes": 86088090,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 37.45,
+          "total_memory_bytes": 1765361581
+        },
+        {
+          "at": "2026-12-29T20:17:37.243258+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 61498982,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.12,
+              "memory_bytes": 186646528,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.14,
+              "memory_bytes": 290245837,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.28,
+              "memory_bytes": 436102758,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.18,
+              "memory_bytes": 281752371,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 60723036,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 1.19,
+              "memory_bytes": 25490883,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 11796480,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 4.98,
+              "memory_bytes": 243689062,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 72718746,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 86947922,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 7.22,
+          "total_memory_bytes": 1757612605
+        },
+        {
+          "at": "2026-12-29T20:17:41.359905+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 61509468,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 185493094,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 25.79,
+              "memory_bytes": 291084698,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 26.69,
+              "memory_bytes": 436417331,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.22,
+              "memory_bytes": 282066944,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 60723036,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 24243077,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 11796480,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.32,
+              "memory_bytes": 242955059,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 3.87,
+              "memory_bytes": 72477573,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.08,
+              "memory_bytes": 86203433,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 57.16,
+          "total_memory_bytes": 1754970193
+        }
+      ]
+    },
+    "demo_stream_and_lake": {
+      "engine": {
+        "arch": "aarch64",
+        "cpus": 10,
+        "memory_bytes": 8319504384
+      },
+      "median_cpu_percent": 35.085,
+      "median_memory_bytes": 1617071964.5,
+      "peak_cpu_percent": 124.75,
+      "peak_memory_bytes": 1961854238,
+      "project": "aerosentinel-layer10",
+      "sample_interval_seconds": 2.0,
+      "samples": [
+        {
+          "at": "2026-12-29T20:19:54.026009+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 65053655,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 186436813,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 101.87,
+              "memory_bytes": 381471949,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.39,
+              "memory_bytes": 444491366,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 1.4,
+              "memory_bytes": 97507082,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 71565312,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 1.36,
+              "memory_bytes": 23110615,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 12037652,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 4.61,
+              "memory_bytes": 243374490,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.28,
+              "memory_bytes": 74763469,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 1.77,
+              "memory_bytes": 92798976,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 111.74,
+          "total_memory_bytes": 1692611379
+        },
+        {
+          "at": "2026-12-29T20:19:58.154059+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 65053655,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 186331955,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 46.72,
+              "memory_bytes": 292657562,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.29,
+              "memory_bytes": 444281651,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.17,
+              "memory_bytes": 97276396,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 71586284,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 1.7,
+              "memory_bytes": 23540531,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 12037652,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 1.79,
+              "memory_bytes": 245891072,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 3.74,
+              "memory_bytes": 74700554,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.19,
+              "memory_bytes": 92348088,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 54.73,
+          "total_memory_bytes": 1605705400
+        },
+        {
+          "at": "2026-12-29T20:20:02.282097+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 65053655,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 186227098,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.14,
+              "memory_bytes": 291189555,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.34,
+              "memory_bytes": 444281651,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 1.45,
+              "memory_bytes": 97507082,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 1.05,
+              "memory_bytes": 71837942,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.16,
+              "memory_bytes": 23855104,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 12058624,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.16,
+              "memory_bytes": 245261926,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.34,
+              "memory_bytes": 74564239,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.27,
+              "memory_bytes": 92840919,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 3.92,
+          "total_memory_bytes": 1604677795
+        },
+        {
+          "at": "2026-12-29T20:20:06.410868+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 65766687,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 186227098,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.21,
+              "memory_bytes": 291294413,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.52,
+              "memory_bytes": 445015654,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.36,
+              "memory_bytes": 96668221,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.05,
+              "memory_bytes": 71617741,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.23,
+              "memory_bytes": 23341302,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 12069110,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.41,
+              "memory_bytes": 245576499,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.71,
+              "memory_bytes": 74595697,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 1.22,
+              "memory_bytes": 93197435,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 3.73,
+          "total_memory_bytes": 1605369857
+        },
+        {
+          "at": "2026-12-29T20:20:10.529572+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 65598915,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 30.56,
+              "memory_bytes": 193567130,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 5.61,
+              "memory_bytes": 291084698,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.52,
+              "memory_bytes": 445015654,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 1.8,
+              "memory_bytes": 97202995,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.94,
+              "memory_bytes": 72383201,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.12,
+              "memory_bytes": 22796042,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.43,
+              "memory_bytes": 12866028,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 9.93,
+              "memory_bytes": 248722227,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.49,
+              "memory_bytes": 74511811,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 1.5,
+              "memory_bytes": 93417636,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 51.9,
+          "total_memory_bytes": 1617166337
+        },
+        {
+          "at": "2026-12-29T20:20:13.865888+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 65850573,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 50.4,
+              "memory_bytes": 183500800,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 5.57,
+              "memory_bytes": 291084698,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.43,
+              "memory_bytes": 444281651,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.19,
+              "memory_bytes": 96636764,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 2.73,
+              "memory_bytes": 82795561,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.12,
+              "memory_bytes": 22554870,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 1.37,
+              "memory_bytes": 20677919,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 33.91,
+              "memory_bytes": 248512512,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.46,
+              "memory_bytes": 74260152,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.22,
+              "memory_bytes": 92117402,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 95.41,
+          "total_memory_bytes": 1622272902
+        },
+        {
+          "at": "2026-12-29T20:20:18.003806+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 65609400,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.07,
+              "memory_bytes": 181403648,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 99.92,
+              "memory_bytes": 326107136,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 443757363,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 1.79,
+              "memory_bytes": 97758740,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.26,
+              "memory_bytes": 84326482,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 1.65,
+              "memory_bytes": 23834132,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.09,
+              "memory_bytes": 21946696,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.37,
+              "memory_bytes": 248093082,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 3.98,
+              "memory_bytes": 74207724,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.15,
+              "memory_bytes": 92117402,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 108.52,
+          "total_memory_bytes": 1659161805
+        },
+        {
+          "at": "2026-12-29T20:20:22.127158+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 65598915,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 182137651,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 99.62,
+              "memory_bytes": 445959373,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.28,
+              "memory_bytes": 444281651,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.25,
+              "memory_bytes": 97265910,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 84326482,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 22754099,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 22208840,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.3,
+              "memory_bytes": 248093082,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.27,
+              "memory_bytes": 74522296,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 2.88,
+              "memory_bytes": 95913247,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 103.76,
+          "total_memory_bytes": 1783061546
+        },
+        {
+          "at": "2026-12-29T20:20:26.245091+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 66060288,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.07,
+              "memory_bytes": 181718221,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 99.75,
+              "memory_bytes": 420793549,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.29,
+              "memory_bytes": 443757363,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 1.41,
+              "memory_bytes": 97643397,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 84326482,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 23142072,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 21684552,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.25,
+              "memory_bytes": 247359078,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.31,
+              "memory_bytes": 74365010,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.12,
+              "memory_bytes": 96521421,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 102.26,
+          "total_memory_bytes": 1757371433
+        },
+        {
+          "at": "2026-12-29T20:20:30.373377+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 65693286,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.08,
+              "memory_bytes": 181193933,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 100.32,
+              "memory_bytes": 389860557,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.27,
+              "memory_bytes": 444491366,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.26,
+              "memory_bytes": 91121254,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.17,
+              "memory_bytes": 85112914,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 22817014,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 22219325,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.2,
+              "memory_bytes": 247988224,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.43,
+              "memory_bytes": 74805412,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.22,
+              "memory_bytes": 99132375,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 102.01,
+          "total_memory_bytes": 1724435660
+        },
+        {
+          "at": "2026-12-29T20:20:33.859029+00:00",
+          "containers": [
+            {
+              "cpu_percent": 13.25,
+              "memory_bytes": 65955430,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.07,
+              "memory_bytes": 181613363,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 96.49,
+              "memory_bytes": 485385830,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.4,
+              "memory_bytes": 444071936,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.17,
+              "memory_bytes": 91089797,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 84326482,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 1.31,
+              "memory_bytes": 22942843,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 21967667,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 4.16,
+              "memory_bytes": 247988224,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.44,
+              "memory_bytes": 74585211,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.25,
+              "memory_bytes": 99425976,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 116.59,
+          "total_memory_bytes": 1819352759
+        },
+        {
+          "at": "2026-12-29T20:20:37.976789+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 65745715,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.07,
+              "memory_bytes": 181508506,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 99.19,
+              "memory_bytes": 563399885,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.26,
+              "memory_bytes": 444491366,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.2,
+              "memory_bytes": 91341455,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 85112914,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.29,
+              "memory_bytes": 23551017,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 22219325,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.37,
+              "memory_bytes": 248407654,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.19,
+              "memory_bytes": 74553754,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 98870231,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 100.67,
+          "total_memory_bytes": 1899201822
+        },
+        {
+          "at": "2026-12-29T20:20:42.113082+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 65745715,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 17.62,
+              "memory_bytes": 181823078,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 79.68,
+              "memory_bytes": 672976077,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.41,
+              "memory_bytes": 443757363,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 2.69,
+              "memory_bytes": 91781857,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.05,
+              "memory_bytes": 29171384,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 22817014,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 21705523,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.42,
+              "memory_bytes": 247568794,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 22.51,
+              "memory_bytes": 85595259,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 1.34,
+              "memory_bytes": 98912174,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 124.75,
+          "total_memory_bytes": 1961854238
+        },
+        {
+          "at": "2026-12-29T20:20:46.244797+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 66123203,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 181508506,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.7,
+              "memory_bytes": 330406298,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 29.76,
+              "memory_bytes": 444910797,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 90869596,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 1.01,
+              "memory_bytes": 29433528,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 22575841,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.71,
+              "memory_bytes": 21988639,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.39,
+              "memory_bytes": 247883366,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.36,
+              "memory_bytes": 77730939,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 2.87,
+              "memory_bytes": 99006546,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 36.18,
+          "total_memory_bytes": 1612437259
+        },
+        {
+          "at": "2026-12-29T20:20:50.367876+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 65840087,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.09,
+              "memory_bytes": 181508506,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.16,
+              "memory_bytes": 330091725,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.31,
+              "memory_bytes": 444596224,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 2.04,
+              "memory_bytes": 91037368,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 28909240,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 22670213,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 21726495,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.26,
+              "memory_bytes": 247359078,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.31,
+              "memory_bytes": 77741425,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.23,
+              "memory_bytes": 98293514,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 3.45,
+          "total_memory_bytes": 1609773875
+        },
+        {
+          "at": "2026-12-29T20:20:53.859941+00:00",
+          "containers": [
+            {
+              "cpu_percent": 15.55,
+              "memory_bytes": 67213722,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.08,
+              "memory_bytes": 182032794,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 12.33,
+              "memory_bytes": 330616013,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.45,
+              "memory_bytes": 444491366,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.17,
+              "memory_bytes": 90869596,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 29433528,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.14,
+              "memory_bytes": 22806528,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 22009610,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 3.83,
+              "memory_bytes": 248407654,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.28,
+              "memory_bytes": 78391542,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.86,
+              "memory_bytes": 98943631,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 33.99,
+          "total_memory_bytes": 1615215984
+        },
+        {
+          "at": "2026-12-29T20:20:57.971036+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 65923973,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 181927936,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.32,
+              "memory_bytes": 330406298,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.32,
+              "memory_bytes": 444491366,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.21,
+              "memory_bytes": 90869596,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 29171384,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 1.65,
+              "memory_bytes": 23498588,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 21747466,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.22,
+              "memory_bytes": 248302797,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 4.47,
+              "memory_bytes": 78779515,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.19,
+              "memory_bytes": 98786345,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 7.55,
+          "total_memory_bytes": 1613905264
+        },
+        {
+          "at": "2026-12-29T20:21:02.102231+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 65840087,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 10.56,
+              "memory_bytes": 192413696,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 13.08,
+              "memory_bytes": 330720870,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.26,
+              "memory_bytes": 444071936,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.14,
+              "memory_bytes": 91142226,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 29695672,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 22565356,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 22009610,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.33,
+              "memory_bytes": 247778509,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.2,
+              "memory_bytes": 78139884,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.18,
+              "memory_bytes": 98975089,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 25.03,
+          "total_memory_bytes": 1623352935
+        },
+        {
+          "at": "2026-12-29T20:21:06.220976+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 66112717,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.09,
+              "memory_bytes": 181508506,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 330091725,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.33,
+              "memory_bytes": 444071936,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 1.61,
+              "memory_bytes": 92138373,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 28909240,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 1.13,
+              "memory_bytes": 23142072,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 22009610,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 247568794,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.28,
+              "memory_bytes": 78160855,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.07,
+              "memory_bytes": 98419343,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 3.91,
+          "total_memory_bytes": 1612133171
+        },
+        {
+          "at": "2026-12-29T20:21:10.330085+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 65923973,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.08,
+              "memory_bytes": 181718221,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 15.05,
+              "memory_bytes": 330196582,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.25,
+              "memory_bytes": 444071936,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.26,
+              "memory_bytes": 91320484,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 28909240,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 22848471,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.06,
+              "memory_bytes": 22020096,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.25,
+              "memory_bytes": 247883366,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 77982597,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.27,
+              "memory_bytes": 98681487,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 16.52,
+          "total_memory_bytes": 1611556453
+        },
+        {
+          "at": "2026-12-29T20:21:13.859788+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 65923973,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 182347366,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.13,
+              "memory_bytes": 330091725,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.42,
+              "memory_bytes": 444071936,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.2,
+              "memory_bytes": 90880082,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.04,
+              "memory_bytes": 28919726,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 1.32,
+              "memory_bytes": 23718789,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 22009610,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.24,
+              "memory_bytes": 248093082,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 3.58,
+              "memory_bytes": 78580285,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.26,
+              "memory_bytes": 99499377,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 6.31,
+          "total_memory_bytes": 1614135951
+        },
+        {
+          "at": "2026-12-29T20:21:17.973175+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 65944945,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 181718221,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 25.47,
+              "memory_bytes": 331035443,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.46,
+              "memory_bytes": 444701082,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.19,
+              "memory_bytes": 91477770,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 28919726,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.35,
+              "memory_bytes": 23330816,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 22020096,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.36,
+              "memory_bytes": 247988224,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.49,
+              "memory_bytes": 78433485,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.08,
+              "memory_bytes": 98639544,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 27.54,
+          "total_memory_bytes": 1614209352
+        },
+        {
+          "at": "2026-12-29T20:21:22.098726+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 65934459,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.09,
+              "memory_bytes": 182032794,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 0.1,
+              "memory_bytes": 330091725,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.31,
+              "memory_bytes": 443862221,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.75,
+              "memory_bytes": 99520348,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.05,
+              "memory_bytes": 29433528,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 1.27,
+              "memory_bytes": 23351788,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 22020096,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.23,
+              "memory_bytes": 247988224,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.21,
+              "memory_bytes": 78622228,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 1.38,
+              "memory_bytes": 101428756,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 4.4,
+          "total_memory_bytes": 1624286167
+        },
+        {
+          "at": "2026-12-29T20:21:26.222807+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.0,
+              "memory_bytes": 66521661,
+              "service": "aerosentinel-layer10-web-1"
+            },
+            {
+              "cpu_percent": 0.09,
+              "memory_bytes": 181613363,
+              "service": "aerosentinel-layer10-consumer-1"
+            },
+            {
+              "cpu_percent": 24.45,
+              "memory_bytes": 330825728,
+              "service": "aerosentinel-layer10-api-1"
+            },
+            {
+              "cpu_percent": 0.32,
+              "memory_bytes": 444071936,
+              "service": "aerosentinel-layer10-worker-1"
+            },
+            {
+              "cpu_percent": 0.15,
+              "memory_bytes": 91372913,
+              "service": "aerosentinel-layer10-grafana-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 28919726,
+              "service": "aerosentinel-layer10-collector-1"
+            },
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 22879928,
+              "service": "aerosentinel-layer10-prometheus-1"
+            },
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 21757952,
+              "service": "aerosentinel-layer10-jaeger-1"
+            },
+            {
+              "cpu_percent": 0.26,
+              "memory_bytes": 247673651,
+              "service": "aerosentinel-layer10-redpanda-1"
+            },
+            {
+              "cpu_percent": 0.13,
+              "memory_bytes": 77783368,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 1.5,
+              "memory_bytes": 103557366,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 26.97,
+          "total_memory_bytes": 1616977592
+        }
+      ]
+    },
+    "minimal_idle": {
+      "engine": {
+        "arch": "aarch64",
+        "cpus": 10,
+        "memory_bytes": 8319504384
+      },
+      "median_cpu_percent": 0.28,
+      "median_memory_bytes": 90848625,
+      "peak_cpu_percent": 1.91,
+      "peak_memory_bytes": 91488256,
+      "project": "aerosentinel-layer10",
+      "sample_interval_seconds": 2.0,
+      "samples": [
+        {
+          "at": "2026-12-29T20:12:00.579501+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 23687332,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.26,
+              "memory_bytes": 65934459,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 0.28,
+          "total_memory_bytes": 89621791
+        },
+        {
+          "at": "2026-12-29T20:12:03.880510+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 25176310,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.36,
+              "memory_bytes": 66311946,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 0.39,
+          "total_memory_bytes": 91488256
+        },
+        {
+          "at": "2026-12-29T20:12:07.970749+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.01,
+              "memory_bytes": 24851251,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 1.9,
+              "memory_bytes": 66500690,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 1.91,
+          "total_memory_bytes": 91351941
+        },
+        {
+          "at": "2026-12-29T20:12:12.060758+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.02,
+              "memory_bytes": 24568136,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 66280489,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 0.13,
+          "total_memory_bytes": 90848625
+        },
+        {
+          "at": "2026-12-29T20:12:15.151506+00:00",
+          "containers": [
+            {
+              "cpu_percent": 0.03,
+              "memory_bytes": 24117248,
+              "service": "aerosentinel-layer10-postgres-1"
+            },
+            {
+              "cpu_percent": 0.11,
+              "memory_bytes": 66479718,
+              "service": "aerosentinel-layer10-seaweedfs-1"
+            }
+          ],
+          "total_cpu_percent": 0.14,
+          "total_memory_bytes": 90596966
+        }
+      ]
+    }
+  },
+  "schema_version": 1,
+  "traces": {
+    "api_worker": {
+      "correlation_id": "observability-5f7342757b9c",
+      "job_id": "42935d51-c42d-4f3a-9e97-e02af10ccda1",
+      "operations": [
+        "POST /v1/simulations",
+        "job.consume",
+        "monitor.window"
+      ],
+      "services": [
+        "aerosentinel-serve",
+        "aerosentinel-worker"
+      ],
+      "trace_id": "eac3f4f8ffac4c6e80eb38442751ce71"
+    },
+    "kafka": {
+      "services": [
+        "aerosentinel-ingestion-consume",
+        "aerosentinel-ingestion-replay"
+      ],
+      "span_count": 25,
+      "trace_id": "57b98100f5efb6d8af7c9899e60cec6a"
+    }
+  }
+}
