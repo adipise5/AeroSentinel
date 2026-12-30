@@ -1,68 +1,64 @@
 # AeroSentinel
 
-**A local ML reliability platform that takes a PM2.5 forecast from ingestion to an audited model release.**
+[![CI](https://github.com/adipise5/AeroSentinel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/adipise5/AeroSentinel/actions/workflows/ci.yml)
 
-AeroSentinel replays historical air-quality observations, builds point-in-time features, and forecasts PM2.5 one hour ahead. It monitors data quality, drift, and forecast error as labels arrive. When a fault opens an incident, operators can inspect the evidence, request recovery, and review a challenger before approval. The project runs locally on Apple Silicon and uses Ollama for optional LLM diagnosis.
+**A local ML reliability platform that forecasts PM2.5 one hour ahead and governs what happens when forecasts degrade.**
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Measured results](#measured-results) · [Five-minute demo](docs/portfolio/DEMO.md)
+AeroSentinel replays historical Beijing air-quality observations, builds features from data available at forecast time, and serves forecasts through an API and dashboard. It tracks data quality, drift, and forecast error as labels arrive. When an incident opens, an operator can follow the evidence through diagnosis, challenger evaluation, approval, and rollback.
 
-![AeroSentinel Control Center showing PM2.5 forecasts, service health, and incident status during a local validation run](docs/assets/control-center.png)
+[See the five-minute demo](docs/portfolio/DEMO.md) · [How it works](#how-it-works) · [Measured results](#measured-results) · [Run locally](#run-locally)
 
-*Control Center during local validation with historical UCI forecasts and a controlled incident.*
+![AeroSentinel Control Center showing service health, PM2.5 forecasts, and incident status](docs/assets/control-center.png)
 
-## What the platform does
+*Control Center during local validation using historical UCI observations and a controlled incident.*
 
-1. **Ingest and validate.** Batch ingestion and Redpanda replay feed a durable receipt journal. The consumer handles duplicates, late events, retries, and dead-letter records.
-2. **Build and evaluate.** Polars and Pandera turn raw receipts into versioned Parquet snapshots. Dagster runs chronological training, and MLflow records experiments and artifacts. Persistence, seasonal naïve, linear regression, Random Forest, and XGBoost are compared on the same data.
-3. **Detect and investigate.** Monitoring distinguishes data quality, distribution drift, and confirmed forecast degradation using delayed labels. A read-only MCP interface supplies evidence to rule-based, single-agent, or CrewAI investigations.
-4. **Recover under policy.** PostgreSQL records recovery requests, approvals, and the active model version and digest. Promotion requires a passing shadow evaluation and explicit approval. Rollback restores a verified previous version.
-5. **Operate locally.** FastAPI and a separate worker serve forecasts and run durable jobs. The Control Center shows system health, experiments, incidents, and recovery history. Failure simulations use an isolated monitoring store.
+## What happens during an incident?
 
-## Architecture
+1. **Monitoring opens an incident with evidence.** A shift in feature distributions and a rise in forecast errors are tracked separately. Confirmed degradation requires ground-truth labels.
+2. **Diagnosis recommends a response.** Rules provide the default diagnosis. Optional Ollama-backed agents can read incident evidence through MCP and return a cited recommendation.
+3. **Release policy controls recovery.** A challenger must pass a later-window comparison, station-level checks, and artifact verification. An approval is required before the system atomically switches the active model. The previous verified version is retained for rollback.
+
+In one validation scenario, a high-confidence recommendation called for retraining even though the evidence showed only feature drift. The recovery engine denied retraining and promotion. In a separate test with actual registered artifacts, the challenger tied the champion on 499 labeled forecasts, so the champion stayed active. [See the validation scenarios](docs/experiments/layer11.md#sixteen-executed-scenarios)
+
+## How it works
 
 ```mermaid
-flowchart LR
-    U["UCI observations"] --> K["Batch ingestion or Redpanda replay"]
-    K --> B["SQLite receipt journal and dead-letter handling"]
-    B --> L["Bronze → Silver → Gold Parquet on SeaweedFS"]
-    L --> D["Dagster training and evaluation"]
-    D --> M["MLflow runs, registry and model artifacts"]
-    M --> R["PostgreSQL release ledger and active model"]
-    L --> A["FastAPI forecast and operations API"]
-    R --> A
-    A --> W["Durable job worker"]
-    W --> R
-    A --> C["Next.js Control Center"]
-    E["Telemetry and mature labels"] --> I["Monitor and incident evidence"]
-    I --> A
-    I --> G["MCP diagnosis and advisory reports"]
-    G --> W
-    K & A & W --> T["OpenTelemetry, Prometheus, Grafana and Jaeger"]
+flowchart TD
+    U["Historical UCI observations"] --> I["Batch ingestion or Redpanda replay"]
+    I --> L["Validated Bronze, Silver and Gold Parquet snapshots"]
+    L --> T["Dagster training and MLflow registry"]
+    L --> S["FastAPI forecast service"]
+    S --> O["Monitoring with observations and delayed labels"]
+    O --> D["Incident evidence and advisory diagnosis"]
+    H["Operator approval"] --> G["PostgreSQL release ledger and policy gate"]
+    D -.-> G
+    T --> G
+    G -->|"Verified active model"| S
+    S --> W["Next.js Control Center"]
+    O --> W
 ```
 
-Gold stores features and labels separately. Training uses only data available at each cutoff, and the release gate evaluates both models on a later window. The serving API reads Gold features and attributes each prediction to a concrete model version and package digest. Agents can recommend an action. The deterministic recovery engine checks evidence, approval, and deployment generation before a model changes.
+The data platform uses Polars and Pandera for validation and transformation, DuckDB for local query workloads, and SeaweedFS for S3-compatible snapshot storage. Feature snapshots and labels are separate. Development folds, the held-out test period, and the later release window each serve a distinct purpose. Every forecast records its model version and artifact digest. OpenTelemetry, Prometheus, Grafana, and Jaeger expose what happened across the services. [Architecture and correctness contracts](docs/FINAL_ARCHITECTURE.md)
 
-[Full architecture and contracts](docs/FINAL_ARCHITECTURE.md) · [Architecture decisions](docs/adr/) · [Recovery policy](docs/runbooks/0008-governed-recovery.md)
+## Measured results
 
-## Quick start
+| Question | What the validation showed |
+| --- | --- |
+| Which model won? | **Persistence** had the lowest validation MAE among five candidates. It scored **12.54 MAE** and **22.19 RMSE** in µg/m³ on **1,292 held-out forecasts** across three Beijing stations. |
+| How well did detection work? | Monitoring caught **60 of 60 expected incidents** and opened **3 false alerts** across **585 controlled windows**, for **95.24% precision**. |
+| Did agents improve diagnosis? | Rules, a single agent, and CrewAI each got **6/6** matched cases correct. Median times were **1.19 s**, **12.50 s**, and **22.05 s**, respectively. Rules remain the default. |
+| Did the release policy behave as expected? | **5 of 5** controlled promotion outcomes matched expectations. The actual registry comparison rejected a tie. |
+| What ran end to end? | **111 local tests passed with zero skips**. The Compose smoke test served **24 model-attributed forecasts** at **38.54 ms p95 HTTP latency**. |
 
-### Check the project
+These measurements come from replay and controlled experiments on Apple Silicon. [Benchmark methods and scenario results](docs/experiments/layer11.md) · [Local resource measurements](BENCHMARKS.md#layer-10-local-docker-resource-consumption)
 
-Use Python 3.12 with uv. For the web app, use Node.js 22 or 24 and npm. Docker Compose v2 is required for the local services.
+## Run locally
+
+The full demo uses Docker Compose v2. It runs on one machine and needs no paid API. Ollama is optional for the agent comparison.
 
 ```sh
 git clone https://github.com/adipise5/AeroSentinel.git
 cd AeroSentinel
-uv sync --locked
-uv run --locked aerosentinel doctor
-uv run --locked pytest -q
-```
-
-The default test command skips integration cases whose services are unavailable. The [release validation runbook](docs/runbooks/0012-release-validation.md) explains how to enable them and reproduce the benchmarks.
-
-### Start the local demo
-
-```sh
 (
   umask 077
   mkdir -p .aerosentinel/secrets
@@ -72,38 +68,28 @@ The default test command skips integration cases whose services are unavailable.
 docker compose -f infra/compose.yaml --profile demo up -d --build --wait
 ```
 
-| Service | Local address |
+Open the [Control Center](http://127.0.0.1:3000). To populate it with real replay data, follow the [demo seeding guide](docs/runbooks/0011-local-infrastructure.md#seed-real-replay-data-and-a-champion) to replay UCI observations, build Gold features, and initialize a champion. The API becomes ready after the champion and its data are available.
+
+To check the Python project without starting the full stack, use [uv](https://docs.astral.sh/uv/) and Python 3.12 from the repository root.
+
+```sh
+uv sync --locked
+uv run --locked aerosentinel doctor
+uv run --locked pytest -q
+```
+
+Tests that require local services are skipped when their prerequisites are absent. [Full integration test and benchmark instructions](docs/runbooks/0012-release-validation.md)
+
+## Explore the repository
+
+| Start here | What you’ll find |
 | --- | --- |
-| Control Center | http://127.0.0.1:3000 |
-| Operations API | http://127.0.0.1:8080 |
-| Grafana | http://127.0.0.1:13000 |
-| Prometheus | http://127.0.0.1:19090 |
-| Jaeger | http://127.0.0.1:16686 |
+| [Backend](src/aerosentinel/) | Ingestion, snapshot building, forecasting, monitoring, governed recovery, and API |
+| [Control Center](web/) | Next.js and TypeScript UI for models, incidents, recovery jobs, and isolated simulations |
+| [Infrastructure](infra/) | Local Compose profiles, service configuration, metrics, and dashboards |
+| [Tests](tests/) | Unit, integration, and release validation coverage |
+| [Architecture decisions](docs/adr/) · [Runbooks](docs/runbooks/) | Design rationale and instructions for operating the local stack |
 
-The first startup creates the operational database and local API keys. Follow the [demo seeding instructions](docs/runbooks/0011-local-infrastructure.md#seed-real-replay-data-and-a-champion) to replay UCI data, train a model, and initialize the champion. The Control Center opens before model seeding. API readiness requires a verified champion. Use the `minimal` profile to run only PostgreSQL and SeaweedFS. The rule-based path runs without Ollama.
+**Scope.** AeroSentinel is a validated single-machine prototype. It uses historical replay with simulated arrival times, and its forecast evaluation covers three stations and one season. Live sensor integration, online traffic splitting, multi-host failover, and production deployment are outside the demonstrated scope. The dependency audit currently has one documented temporary exception. [Release limitations](docs/RELEASE_AUDIT.md) · [Dependency audit](docs/runbooks/0013-dependency-audit.md)
 
-## Measured results
-
-| Check | Observed result |
-| --- | --- |
-| Forecasting | Persistence won on validation MAE and scored **12.54 MAE / 22.19 RMSE µg/m³** on **1,292 held-out forecasts** across three Beijing stations. |
-| Incident detection | **60 of 60 expected incidents** detected with **3 false openings** across **585 controlled windows**. Precision was **95.24%**. |
-| Diagnosis | Rules, one agent, and CrewAI each scored **6/6** on matched cases. Median diagnosis took **1.19 s**, **12.50 s**, and **22.05 s**, respectively. Rules remain the default. |
-| Governance | **5 of 5** controlled promotion decisions matched expectations. A real later-window comparison of two persistence versions tied, and the gate kept the champion. |
-| System validation | **111 tests passed** with no skips in the full local suite. The Compose smoke served **24 attributed forecasts** at **38.54 ms HTTP p95**. |
-
-[Benchmark methods, raw evidence, and all 16 scenarios](docs/experiments/layer11.md) · [Apple Silicon resource measurements](BENCHMARKS.md#layer-10-local-docker-resource-consumption)
-
-## Repository guide
-
-| Path | Contents |
-| --- | --- |
-| [`src/aerosentinel/`](src/aerosentinel/) | Ingestion, lake, forecasting, model lifecycle, monitoring, investigation, recovery, and API |
-| [`web/`](web/) | Next.js, TypeScript, Tailwind CSS, and shadcn/ui Control Center |
-| [`infra/`](infra/) | Compose profiles, ARM64-compatible images, telemetry configuration, and dashboards |
-| [`tests/`](tests/) | Unit, service integration, and release validation tests |
-| [`docs/`](docs/) | Architecture, operational runbooks, measured experiments, and portfolio material |
-
-**Project status.** AeroSentinel is a validated local prototype. Live sensor acquisition, online traffic splitting, multi-host failover, and AWS deployment remain undemonstrated. The Python advisory scan has open findings. See the [release audit](docs/RELEASE_AUDIT.md) and [AWS migration design](docs/aws-migration.md).
-
-**Data and license.** The first use case uses the [UCI Beijing Multi-Site Air Quality dataset](https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data). Application code is licensed under [Apache 2.0](LICENSE).
+**Data and license.** AeroSentinel uses the [UCI Beijing Multi-Site Air Quality dataset](https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data). Application code is licensed under [Apache 2.0](LICENSE).
