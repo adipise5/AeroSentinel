@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useEffect, useTransition } from "react";
 import {
   Activity, ChevronRight, CircleAlert, Database, FlaskConical, House,
   Layers3, RefreshCw, RotateCcw, Wind,
@@ -34,7 +34,7 @@ export function Sidebar() {
         </Link>)}
     </nav>
     <div className="sidebar-footer">
-      <div className="local-label"><span className="dot text-accent" />Local workspace</div>
+      <div className="local-label"><span className="dot text-accent" />Delhi workspace</div>
       <div className="local-caption">PM2.5 forecasting</div>
     </div>
   </aside>;
@@ -48,4 +48,15 @@ export function Topbar() {
     <div className="crumb"><span>Workspace</span><ChevronRight size={13} aria-hidden /><strong>{routes.find((route) => route.path === pathname)?.label ?? "Control Center"}</strong></div>
     <div className="top-actions"><span className="top-scope">UTC</span><Button variant="outline" onClick={() => begin(() => router.refresh())} disabled={pending} aria-label="Refresh dashboard"><RefreshCw className={pending ? "animate-spin" : ""} aria-hidden />Refresh</Button></div>
   </header>;
+}
+
+export function LiveRefresh() {
+  const router = useRouter();
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") router.refresh();
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, [router]);
+  return null;
 }

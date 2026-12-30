@@ -11,6 +11,9 @@ from confluent_kafka import KafkaException
 from pydantic import ValidationError
 
 from aerosentinel.config import Settings
+from aerosentinel.delhi.commands import add_commands as add_delhi_commands
+from aerosentinel.delhi.commands import run_command as run_delhi_command
+from aerosentinel.delhi.data import DelhiError
 from aerosentinel.forecast.commands import add_commands as add_forecast_commands
 from aerosentinel.forecast.commands import run_command as run_forecast_command
 from aerosentinel.governance import RecoveryError
@@ -45,6 +48,7 @@ def main(
     add_commands(
         commands.add_parser("ingestion", help="Download or replay historical observations.")
     )
+    add_delhi_commands(commands.add_parser("delhi", help="Run Delhi PM2.5 workflows."))
     add_lake_commands(commands.add_parser("lake", help="Build and verify Medallion snapshots."))
     add_forecast_commands(commands.add_parser("forecast", help="Select and evaluate PM2.5 models."))
     add_lifecycle_commands(
@@ -87,6 +91,7 @@ def main(
         return 0
 
     workflows = {
+        "delhi": run_delhi_command,
         "lake": run_lake_command,
         "forecast": run_forecast_command,
         "lifecycle": run_lifecycle_command,
@@ -96,6 +101,7 @@ def main(
     }
     if args.command in workflows:
         workflow_errors = (
+            DelhiError,
             LakeError,
             BotoCoreError,
             ClientError,
@@ -120,7 +126,7 @@ def main(
             logger.error("%s", exc, extra={"event": f"{args.command}.failed"})
             return 1
         print(json.dumps(report, sort_keys=True), file=stdout or sys.stdout)
-        return 0
+        return int(args.command == "delhi" and bool(report.get("failed_stations")))
 
     print(
         json.dumps(

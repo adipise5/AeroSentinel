@@ -20,6 +20,8 @@ class Settings(BaseSettings):
         default="aerosentinel-lake", pattern=r"^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$"
     )
 
+    openaq_api_key: SecretStr | None = None
+
     mlflow_tracking_uri: SecretStr | None = None
     mlflow_artifact_bucket: str = "aerosentinel-models"
     mlflow_experiment: str = "pm25-development"

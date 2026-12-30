@@ -19,7 +19,7 @@ from psycopg2 import Error as PostgresError
 from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
-from aerosentinel.api import dashboard, storage
+from aerosentinel.api import dashboard, delhi, storage
 from aerosentinel.api.contracts import (
     Approval,
     Champion,
@@ -566,5 +566,6 @@ def create_app(
     dashboard.attach(
         router, data, engine, api.ingestion_metrics_port, container_network=api.container_network
     )
+    delhi.attach(router, settings.workspace_dir / "delhi")
     app.include_router(router)
     return app

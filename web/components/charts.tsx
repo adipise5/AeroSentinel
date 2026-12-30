@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Pair } from "@/lib/contracts";
+import type { DelhiSeriesPoint } from "@/lib/delhi";
 import { number, stamp } from "@/lib/format";
 
 const lime = "#d3f871";
 const teal = "#66c9b4";
+const amber = "#e5ae74";
 
-type Point = { date: number; forecast: number; actual: number | null };
+type Point = { date: number; forecast: number | null; actual: number | null; reference: number | null };
 type ChartProps =
-  | { kind: "forecast"; points: Pair[] }
+  | { kind: "forecast"; points: DelhiSeriesPoint[] }
   | { kind: "volume"; buckets: number[]; start: string };
 
 export function Chart(props: ChartProps) {
@@ -23,9 +24,9 @@ export function Chart(props: ChartProps) {
     if (!context) return;
     const ctx = context;
     const points: Point[] = props.kind === "forecast" ? props.points.map((p) => ({
-      date: Date.parse(p.target_at), forecast: p.forecast, actual: p.actual,
+      date: Date.parse(p.target_at), forecast: p.forecast, actual: p.actual, reference: p.reference ?? null,
     })) : [];
-    const data = props.kind === "volume" ? props.buckets : points.flatMap((p) => [p.forecast, p.actual ?? 0]);
+    const data = props.kind === "volume" ? props.buckets : points.flatMap((p) => [p.forecast ?? 0, p.actual ?? 0, p.reference ?? 0]);
     const max = Math.max(1, ...data);
     const unit = 10 ** Math.floor(Math.log10(max));
     const scale = max <= 4 ? 4 : Math.ceil(max / unit) * unit;
@@ -82,8 +83,8 @@ export function Chart(props: ChartProps) {
           ctx.fillRect(xAt(index) - barWidth / 2, y(value), barWidth, bottom - y(value));
         });
       } else {
-        for (const series of ["forecast", "actual"] as const) {
-          const color = series === "forecast" ? lime : teal;
+        for (const series of ["reference", "forecast", "actual"] as const) {
+          const color = { forecast: lime, actual: teal, reference: amber }[series];
           ctx.strokeStyle = color;
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -98,8 +99,9 @@ export function Chart(props: ChartProps) {
           ctx.stroke();
           ctx.fillStyle = color;
           points.forEach((point, index) => {
-            if (point[series] === null) return;
-            ctx.beginPath(); ctx.arc(xAt(index), y(point[series]), index === highlight ? 4 : 2, 0, Math.PI * 2); ctx.fill();
+            const value = point[series];
+            if (value === null) return;
+            ctx.beginPath(); ctx.arc(xAt(index), y(value), index === highlight ? 4 : 2, 0, Math.PI * 2); ctx.fill();
           });
         }
       }
@@ -126,7 +128,7 @@ export function Chart(props: ChartProps) {
         detail.current.hidden = false;
         detail.current.textContent = props.kind === "volume"
           ? `${stamp(new Date(origin + best * 3600000).toISOString())} · ${number(props.buckets[best])} forecasts`
-          : `${stamp(new Date(points[best].date).toISOString())} · Forecast ${number(points[best].forecast, 1)} · Actual ${number(points[best].actual, 1)} µg/m³`;
+          : `${stamp(new Date(points[best].date).toISOString())} · Forecast ${number(points[best].forecast, 1)} · Actual ${number(points[best].actual, 1)} µg/m³${points[best].reference == null ? "" : ` · Persistence ${number(points[best].reference, 1)}`}`;
       }
     }
     function clear() {
@@ -149,7 +151,7 @@ export function Chart(props: ChartProps) {
   </div>;
 }
 
-export function ForecastLegend() {
-  return <div className="legend"><span className="legend-item"><span className="legend-line" style={{ background: lime }} />Forecast</span>
-    <span className="legend-item"><span className="legend-line" style={{ background: teal }} />Observed</span></div>;
+export function ForecastLegend({ comparison = false }: { comparison?: boolean }) {
+  return <div className="legend"><span className="legend-item"><span className="legend-line" style={{ background: lime }} />{comparison ? "Selected estimate" : "Forecast"}</span>
+    <span className="legend-item"><span className="legend-line" style={{ background: teal }} />Observed</span>{comparison && <span className="legend-item"><span className="legend-line" style={{ background: amber }} />Persistence</span>}</div>;
 }

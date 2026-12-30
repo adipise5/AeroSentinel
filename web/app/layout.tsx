@@ -5,7 +5,7 @@ import { Sidebar, Topbar } from "@/components/nav";
 
 export const metadata: Metadata = {
   title: { default: "AeroSentinel | Control Center", template: "%s | AeroSentinel" },
-  description: "Local ML operations for the AeroSentinel PM2.5 forecast.",
+  description: "Local Delhi air-quality observations and one-hour PM2.5 forecasts.",
   robots: { index: false, follow: false },
 };
 

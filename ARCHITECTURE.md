@@ -1,5 +1,22 @@
 # Architecture
 
+## Delhi PM2.5 workflow
+
+```mermaid
+flowchart LR
+    A["OpenAQ archive"] --> P["Checksummed Delhi Parquet snapshot"]
+    P --> E["Point-in-time persistence evaluation"]
+    API["OpenAQ API v3"] --> S["Delhi SQLite measurement journal"]
+    S --> F["One-hour gradient boosting or persistence fallback"]
+    P --> D["Authenticated Delhi dashboard API"]
+    E --> D
+    F --> D
+    D --> W["Next.js Delhi Control Center"]
+```
+
+The Delhi workflow is the primary use case. It pins ten station and sensor pairs and uses PM2.5 concentration in µg/m³. The archive snapshot and live journal are separate so that archived values cannot enter an issued live forecast as if they had already arrived. The CLI owns backfill and polling. An authenticated read-only endpoint serves both sources to the Control Center. Live mode displays current as-of forecasts, and archive mode displays historical forecast pairs alongside the benchmark for the matching snapshot. The Delhi release ledger pins the approved local gradient booster. Serving falls back to persistence by station when model inputs or inference are unavailable. Delhi uses a separate ledger from the platform’s MLflow governance workflow. See the [Delhi runbook](docs/runbooks/0014-delhi-openaq.md). The layers below describe the earlier platform validation paths.
+
+
 ## Layer 0 repository
 
 ```text

@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { DataPage, ModelHealthPage } from "@/components/data-views";
-import { IncidentsPage, RecoveryPage, RegistryPage } from "@/components/operations";
-import { SimulationPage } from "@/components/simulation-page";
+import { Empty, Heading, Panel } from "@/components/common";
+import { DelhiData, DelhiModelHealth, DelhiRegistry, DelhiTrainingView } from "@/components/delhi";
 
 export const dynamic = "force-dynamic";
+
 const titles: Record<string, string> = {
   data: "Data Operations", "model-health": "Model Health", registry: "Model Registry",
   incidents: "Incident Center", recovery: "Recovery Center", simulation: "Failure Simulation",
@@ -19,15 +19,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Section({ params, searchParams }: Props) {
   const { section } = await params;
   const query = await searchParams;
-  const value = (key: string) => typeof query[key] === "string" ? query[key] : undefined;
-  const offset = Math.max(0, Math.min(100000, Number.parseInt(value("offset") ?? "0", 10) || 0));
+  const station = typeof query.station === "string" ? query.station : undefined;
+  const source = typeof query.source === "string" ? query.source : undefined;
   switch (section) {
-    case "data": return <DataPage snapshot={value("snapshot")} />;
-    case "model-health": return <ModelHealthPage station={value("station")} />;
-    case "registry": return <RegistryPage version={value("version")} cursor={value("cursor")} />;
-    case "incidents": return <IncidentsPage id={value("id")} evidence={value("evidence")} filter={value("state")} offset={offset} />;
-    case "recovery": return <RecoveryPage filter={value("action")} offset={offset} />;
-    case "simulation": return <SimulationPage selected={value("job")} />;
+    case "data": return <DelhiData station={station} source={source} />;
+    case "model-health": return query.view === "comparison"
+      ? <DelhiTrainingView station={station} />
+      : <DelhiModelHealth station={station} source={source} />;
+    case "registry": return <DelhiRegistry />;
+    case "incidents":
+    case "recovery":
+    case "simulation":
+      return <div className="stack">
+        <Heading title={titles[section]} subtitle="Delhi OpenAQ workspace" />
+        <Panel title="Delhi model operations">
+          <Empty title="Delhi workflow setup pending" detail="This view will populate when the Delhi baseline is enrolled in operational monitoring and recovery." />
+        </Panel>
+      </div>;
     default: notFound();
   }
 }

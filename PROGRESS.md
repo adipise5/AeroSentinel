@@ -1,5 +1,15 @@
 # Implementation tracker
 
+## Delhi OpenAQ workflow
+
+- Added an isolated OpenAQ backfill, a one-hour PM2.5 persistence baseline, and a periodic collector that retains actual receipt times.
+- Backfilled 71,663 readings across ten Delhi stations. The November archive evaluation scored 5,723 forecasts. See the [Delhi benchmark](docs/experiments/delhi-openaq.md) and [runbook](docs/runbooks/0014-delhi-openaq.md).
+- Live authentication requires an OpenAQ API key. The Delhi Control Center now reads the archive and local collector through an authenticated API. It shows station observations, one-hour forecasts, and archive metrics. Delhi incident monitoring and MLflow registry enrollment are pending.
+
+
+- Trained local autoregressive ridge, PySpark ML ridge, and histogram gradient boosting. The selected booster scored 32.95 MAE on 4,207 December holdout pairs and is available in the dashboard comparison. See the [experiment report](docs/experiments/delhi-model-comparison.md).
+- Activated the verified gradient booster in the local Delhi release ledger. Live forecasts show which model produced each estimate and use persistence when the trained path is unavailable.
+
 ## Layer 0 · Foundation
 
 29 December 2026
