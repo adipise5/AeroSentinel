@@ -1,0 +1,48 @@
+name: GitHub Pages demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/demo/**'
+      - 'docs/assets/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Stage the static walkthrough
+        run: |
+          mkdir -p _site/assets
+          cp docs/demo/index.html docs/demo/styles.css _site/
+          cp docs/assets/control-center.png docs/assets/model-health.png \
+            docs/assets/incident-center.png _site/assets/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: stage
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

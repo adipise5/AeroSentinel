@@ -6,7 +6,7 @@
 
 AeroSentinel replays historical Beijing air-quality observations, builds features from data available at forecast time, and serves forecasts through an API and dashboard. It tracks data quality, drift, and forecast error as labels arrive. When an incident opens, an operator can follow the evidence through diagnosis, challenger evaluation, approval, and rollback.
 
-[See the five-minute demo](docs/portfolio/DEMO.md) · [How it works](#how-it-works) · [Measured results](#measured-results) · [Run locally](#run-locally)
+[Explore the public demo](https://adipise5.github.io/AeroSentinel/) · [Five-minute local walkthrough](docs/portfolio/DEMO.md) · [How it works](#how-it-works) · [Measured results](#measured-results) · [Run locally](#run-locally)
 
 ![AeroSentinel Control Center showing service health, PM2.5 forecasts, and incident status](docs/assets/control-center.png)
 

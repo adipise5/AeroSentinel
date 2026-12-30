@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="AeroSentinel is a local ML reliability platform. Explore real screenshots, PM2.5 forecast benchmarks and model release decisions.">
+  <title>AeroSentinel | ML Reliability Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="#main">AeroSentinel</a>
+      <nav aria-label="Main">
+        <a href="#walkthrough">Walkthrough</a>
+        <a href="#results">Results</a>
+        <a href="https://github.com/adipise5/AeroSentinel">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Forecasting air quality. Governing model recovery.</h1>
+        <p>AeroSentinel forecasts PM2.5 one hour ahead, detects when forecasts degrade, and checks the evidence before a model can be replaced.</p>
+        <div class="actions">
+          <a class="button" href="#walkthrough">Explore the demo</a>
+          <a href="https://github.com/adipise5/AeroSentinel#run-locally">Run it locally</a>
+        </div>
+        <p class="scope">Read-only walkthrough from a local validation run using historical Beijing observations and controlled incidents.</p>
+      </div>
+      <figure class="hero-shot">
+        <a href="assets/control-center.png" aria-label="Open full-size Control Center screenshot">
+          <img src="assets/control-center.png" width="1440" height="1000" alt="AeroSentinel Control Center with service health, an active persistence model, and a chart comparing forecasts and observations">
+        </a>
+        <figcaption>Control Center during the local validation run.</figcaption>
+      </figure>
+    </section>
+
+    <section id="walkthrough" aria-labelledby="walkthrough-title">
+      <h2 id="walkthrough-title">From forecast to release decision</h2>
+      <article class="walkthrough-row">
+        <div>
+          <h3>Compare forecasts with observations</h3>
+          <p>The dashboard pairs each forecast with a PM2.5 reading for the same station and target hour once the label arrives. Each forecast carries its model version, so errors can be traced to the model that produced them.</p>
+        </div>
+        <figure>
+          <a href="assets/model-health.png" aria-label="Open full-size Model Health screenshot">
+            <img src="assets/model-health.png" width="1520" height="1050" alt="Model Health view showing observed and predicted PM2.5 and station-level forecast metrics" loading="lazy">
+          </a>
+          <figcaption>Model Health shows the latest replay sample. The benchmark below uses a separate held-out dataset.</figcaption>
+        </figure>
+      </article>
+      <article class="walkthrough-row">
+        <div>
+          <h3>Investigate the evidence</h3>
+          <p>Distribution drift and forecast errors are tracked separately. An incident keeps the evidence that triggered it. Optional local agents can recommend a response, while deterministic checks decide which actions are eligible.</p>
+        </div>
+        <figure>
+          <a href="assets/incident-center.png" aria-label="Open full-size Incident Center screenshot">
+            <img src="assets/incident-center.png" width="1520" height="1050" alt="Incident Center with the history and evidence for a controlled degradation case" loading="lazy">
+          </a>
+          <figcaption>Incident Center showing a controlled degradation case.</figcaption>
+        </figure>
+      </article>
+      <article class="decision">
+        <h3>A challenger tied. The champion stayed active.</h3>
+        <p>Two registered model versions each scored 10.367 MAE on 499 labeled forecasts in a later evaluation window. The release gate requires a minimum improvement, so it rejected the tie. A passing challenger also needs artifact verification and approval before activation.</p>
+        <a href="https://github.com/adipise5/AeroSentinel/blob/main/docs/experiments/layer11.md#forecasting-and-the-real-release-gate">See the release evaluation <span aria-hidden="true">↗</span></a>
+      </article>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Measured results</h2>
+      <p class="section-note">Historical replay and controlled tests on Apple Silicon.</p>
+      <div class="metrics">
+        <article><strong>12.54</strong><h3>Forecast MAE · µg/m³</h3><p>Persistence won on validation MAE. It scored 22.19 RMSE over 1,292 held-out forecasts across three stations.</p></article>
+        <article><strong>95.24%</strong><h3>Incident precision</h3><p>60 expected incidents detected and 3 false alerts across 585 controlled windows.</p></article>
+        <article><strong>38.54 ms</strong><h3>p95 HTTP latency</h3><p>Measured across 24 model-attributed forecasts in the local Docker Compose smoke test.</p></article>
+      </div>
+      <p class="section-note"><strong>Diagnosis comparison.</strong> Rules, a single agent, and a CrewAI team each got 6/6 cases correct. Median diagnosis took 1.19 s, 12.50 s, and 22.05 s respectively, so rules remain the default.</p>
+      <a href="https://github.com/adipise5/AeroSentinel/blob/main/docs/experiments/layer11.md">Read the full benchmark and all 16 scenarios <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="shell site-footer">
+    <p>AeroSentinel is a single-machine prototype. Live sensor integration, multi-host failover, and production deployment are outside this demonstration.</p>
+    <a href="https://github.com/adipise5/AeroSentinel/blob/main/docs/FINAL_ARCHITECTURE.md">Read the architecture <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
